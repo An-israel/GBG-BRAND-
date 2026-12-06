@@ -44,24 +44,16 @@
         "img-4"
       ],
       "settings": {
-        "eyebrow": "Liverpool's bargain shop – online and in store",
+        "eyebrow": "THE BIG CHRISTMAS CLEARANCE",
         "heading": "Big bargains. Small prices.",
-        "text": "Discover great value bags, shoes, jewellery, home essentials and everyday finds at GBG Bargain Shop. Shop online or visit our Liverpool store.",
-        "button_1_label": "Shop All Bargains",
-        "button_1_link": "/collections/all",
+        "text": "Fashion, gifts and everyday essentials",
+        "button_1_label": "SHOP THE SALE",
+        "button_1_link": "shopify://collections/all",
         "button_2_label": "Visit Our Liverpool Store",
-        "button_2_link": "",
+        "button_2_link": "https://www.google.com/maps/place/GBG+Wholesale+Hub/@53.4157044,-2.9255717,17z/data=!3m1!4b1!4m6!3m5!1s0x487b21f5ced2ff57:0x9eab2d51dc72bd8a!8m2!3d53.4157044!4d-2.9255717!16s%2Fg%2F11zbbxpb48?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
         "show_stripe": true,
         "auto_fill": true,
         "fill_collection": ""
-      }
-    },
-    "value-strip": {
-      "type": "value-strip",
-      "settings": {
-        "collect_title": "Click & Collect",
-        "collect_text": "Order online and collect free from our Liverpool store.",
-        "fast_title": "Fast Track"
       }
     },
     "promos": {
@@ -80,7 +72,7 @@
         "promo-clearance": {
           "type": "tile",
           "settings": {
-            "heading": "Clearance",
+            "heading": "Under £10",
             "text": "Last chance to grab a bargain",
             "collection": "clearance",
             "badge": "",
@@ -166,9 +158,24 @@
         "background": "white"
       }
     },
+    "value-strip": {
+      "type": "value-strip",
+      "settings": {
+        "collect_title": "Click & Collect",
+        "collect_text": "Order online and collect free from our Liverpool store.",
+        "fast_title": "Fast Track"
+      }
+    },
     "featured": {
       "type": "featured-products",
       "blocks": {
+        "tab_V3Qbtn": {
+          "type": "tab",
+          "settings": {
+            "label": "Best Bargains",
+            "collection": ""
+          }
+        },
         "tab-bargains": {
           "type": "tab",
           "settings": {
@@ -185,6 +192,7 @@
         }
       },
       "block_order": [
+        "tab_V3Qbtn",
         "tab-bargains",
         "tab-new"
       ],
@@ -245,9 +253,9 @@
   },
   "order": [
     "hero",
-    "value-strip",
     "promos",
     "categories",
+    "value-strip",
     "featured",
     "visit",
     "clearance",
