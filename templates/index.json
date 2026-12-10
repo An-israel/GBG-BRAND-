@@ -47,6 +47,7 @@
         "img-3",
         "img-4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "THE BIG CHRISTMAS CLEARANCE",
         "heading": "Big bargains. Small prices.",
@@ -288,13 +289,13 @@
   },
   "order": [
     "hero",
+    "17969109781190dd94",
     "promos",
     "categories",
     "value-strip",
     "featured",
     "visit",
     "clearance",
-    "newsletter",
-    "17969109781190dd94"
+    "newsletter"
   ]
 }
