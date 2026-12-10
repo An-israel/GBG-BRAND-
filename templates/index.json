@@ -138,6 +138,13 @@
     "categories": {
       "type": "category-grid",
       "blocks": {
+        "category_mLbdGd": {
+          "type": "category",
+          "settings": {
+            "collection": "bags-shoes-affordable-fashion-gbg-bargain-shop",
+            "label": "Bags & Shoes"
+          }
+        },
         "category_WiT96h": {
           "type": "category",
           "settings": {
@@ -147,10 +154,9 @@
         },
         "cat-jewellery": {
           "type": "category",
-          "disabled": true,
           "settings": {
-            "collection": "jewellery-accessories",
-            "label": "Jewellery"
+            "collection": "1-branded-jewellery-clearance-gbg-bargain-shop",
+            "label": "£1 Branded Jewellery"
           }
         },
         "cat-clothing": {
@@ -176,6 +182,7 @@
         }
       },
       "block_order": [
+        "category_mLbdGd",
         "category_WiT96h",
         "cat-jewellery",
         "cat-clothing",
