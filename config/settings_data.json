@@ -20,7 +20,7 @@
     "claim_uk_delivery": true,
     "cart_type": "drawer",
     "show_empty_categories": true,
-    "empty_category_heading": "New stock coming soon",
+    "empty_category_heading": "",
     "empty_category_text": "We're adding items to this category now. Pop into our Liverpool shop or check back soon.",
     "newsletter_popup_enabled": false,
     "content_for_index": [],
