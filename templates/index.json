@@ -131,6 +131,7 @@
         "promo-clearance",
         "promo-new"
       ],
+      "disabled": true,
       "settings": {
         "label": "Offers"
       }
@@ -176,8 +177,8 @@
         "cat-electronics": {
           "type": "category",
           "settings": {
-            "collection": "electronics-gadgets-gbg-bargain-shop",
-            "label": "Electronics & Gadget"
+            "collection": "4-for-30-non-tarnish-jewellery-gbg-bargain-shop",
+            "label": "4  for £30 Jewelleries"
           }
         }
       },
