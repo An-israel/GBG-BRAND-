@@ -61,6 +61,37 @@
         "fill_collection": ""
       }
     },
+    "17969109781190dd94": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_4c7015d_BqNHw9": {
+          "type": "ai_gen_block_4c7015d",
+          "settings": {
+            "desktop_width_percent": 100,
+            "slide_1_image": "shopify://shop_images/ChatGPT_Image_Dec_10_2026_01_57_01_PM.png",
+            "slide_1_heading": "",
+            "slide_1_text": "",
+            "slide_1_button": "",
+            "slide_1_link": "",
+            "slide_2_image": "shopify://shop_images/d900984d-2ddf-46ba-9776-f5bbb8bf9005.png",
+            "slide_2_heading": "",
+            "slide_2_text": "",
+            "slide_2_button": "",
+            "slide_2_link": "",
+            "slide_3_image": "shopify://shop_images/a6ebbbe5-7e30-44fb-8887-65707d919291.png",
+            "slide_3_heading": "High Quality Cutlery Sets",
+            "slide_3_text": "Perfect Christmas Gift For Your Loved Ones. \n\n40% off",
+            "slide_3_button": "Buy Now",
+            "slide_3_link": "shopify://products/luxury-gold-silver-cutlery-set"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_4c7015d_BqNHw9"
+      ],
+      "settings": {}
+    },
     "promos": {
       "type": "promo-tiles",
       "blocks": {
@@ -107,22 +138,16 @@
     "categories": {
       "type": "category-grid",
       "blocks": {
-        "cat-bags": {
+        "category_WiT96h": {
           "type": "category",
           "settings": {
-            "collection": "bags-accessories",
-            "label": "Bags"
-          }
-        },
-        "cat-shoes": {
-          "type": "category",
-          "settings": {
-            "collection": "shoes",
-            "label": "Shoes"
+            "collection": "3-fashion-clearance",
+            "label": ""
           }
         },
         "cat-jewellery": {
           "type": "category",
+          "disabled": true,
           "settings": {
             "collection": "jewellery-accessories",
             "label": "Jewellery"
@@ -151,8 +176,7 @@
         }
       },
       "block_order": [
-        "cat-bags",
-        "cat-shoes",
+        "category_WiT96h",
         "cat-jewellery",
         "cat-clothing",
         "cat-home-living",
@@ -254,37 +278,6 @@
         "text": "New stock arrives every week. Get an email when the best finds land – no spam.",
         "background": "gold-soft"
       }
-    },
-    "17969109781190dd94": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_4c7015d_BqNHw9": {
-          "type": "ai_gen_block_4c7015d",
-          "settings": {
-            "desktop_width_percent": 100,
-            "slide_1_image": "shopify://shop_images/ChatGPT_Image_Dec_10_2026_01_57_01_PM.png",
-            "slide_1_heading": "",
-            "slide_1_text": "",
-            "slide_1_button": "",
-            "slide_1_link": "",
-            "slide_2_image": "shopify://shop_images/d900984d-2ddf-46ba-9776-f5bbb8bf9005.png",
-            "slide_2_heading": "",
-            "slide_2_text": "",
-            "slide_2_button": "",
-            "slide_2_link": "",
-            "slide_3_image": "shopify://shop_images/a6ebbbe5-7e30-44fb-8887-65707d919291.png",
-            "slide_3_heading": "High Quality Cutlery Sets",
-            "slide_3_text": "Perfect Christmas Gift For Your Loved Ones. \n\n40% off",
-            "slide_3_button": "Buy Now",
-            "slide_3_link": "shopify://products/luxury-gold-silver-cutlery-set"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_4c7015d_BqNHw9"
-      ],
-      "settings": {}
     }
   },
   "order": [
