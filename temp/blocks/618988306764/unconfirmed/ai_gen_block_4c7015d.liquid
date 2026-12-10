@@ -1,6 +1,184 @@
+{% doc %}
+  @prompt
+    Create a homepage hero slideshow with exactly three editable image slides, showing one large image at a time and automatically transitioning every five seconds. Include image pickers for each slide, optional editable heading, text and button with link for each, previous/next arrows, slide indicators and a pause/play control. Make it responsive, match the current theme styling and respect reduced-motion preferences. Intended to replace the current static hero, while allowing existing hero text and buttons to be retained.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-hero-slideshow-{{ ai_gen_id }} {
+    display: block;
+    position: relative;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    overflow: hidden;
+    background: #0B1F3A;
+    color: #FFFFFF;
+  }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__slide-{{ ai_gen_id }} {
+    position: relative;
+    display: none;
+    min-height: clamp(300px, 48vw, 680px);
+    align-items: center;
+    justify-content: center;
+  }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__slide-{{ ai_gen_id }}[data-active="true"] { display: flex; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__image-wrap-{{ ai_gen_id }},
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__image-wrap-{{ ai_gen_id }} img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__image-wrap-{{ ai_gen_id }} img { object-fit: cover; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__image-wrap-{{ ai_gen_id }}:after {
+    content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,31,58,.78), rgba(11,31,58,.12));
+  }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__placeholder-{{ ai_gen_id }} { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #153461; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__placeholder-{{ ai_gen_id }} svg { width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__empty-{{ ai_gen_id }} { position: absolute; bottom: 24px; left: 24px; color: #FFFFFF; font-size: 14px; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__content-{{ ai_gen_id }} { position: relative; z-index: 1; width: min(100% - 48px, 1200px); padding: clamp(44px, 8vw, 100px) 24px; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__heading-{{ ai_gen_id }} { max-width: 680px; margin: 0 0 16px; color: #FFFFFF; font-size: clamp(2rem, 5vw, 4.25rem); line-height: 1.05; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__text-{{ ai_gen_id }} { max-width: 560px; margin: 0 0 24px; color: #FFFFFF; font-size: clamp(1rem, 1.6vw, 1.25rem); }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__button-{{ ai_gen_id }} { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 4px; background: #FFD60A; color: #0B1F3A; font-weight: 700; text-decoration: none; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__button-{{ ai_gen_id }}:focus-visible,
+  .ai-hero-slideshow-{{ ai_gen_id }} button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__controls-{{ ai_gen_id }} { position: absolute; z-index: 2; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 999px; background: rgba(11,31,58,.92); }
+  .ai-hero-slideshow-{{ ai_gen_id }} button { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: #0B1F3A; color: #FFFFFF; cursor: pointer; }
+  .ai-hero-slideshow-{{ ai_gen_id }} button svg { width: 18px; height: 18px; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__indicators-{{ ai_gen_id }} { display: flex; align-items: center; gap: 6px; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__indicator-{{ ai_gen_id }} { width: 12px; height: 12px; padding: 0; border: 1px solid #FFFFFF; background: transparent; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__indicator-{{ ai_gen_id }}[aria-current="true"] { background: #FFD60A; border-color: #FFD60A; }
+  @media (max-width: 749px) {
+    .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__slide-{{ ai_gen_id }} { min-height: 440px; }
+    .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__image-wrap-{{ ai_gen_id }}:after { background: linear-gradient(0deg, rgba(11,31,58,.84), rgba(11,31,58,.08)); }
+    .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__content-{{ ai_gen_id }} { width: 100%; padding: 190px 22px 92px; }
+    .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__controls-{{ ai_gen_id }} { right: 12px; bottom: 12px; gap: 6px; }
+    .ai-hero-slideshow-{{ ai_gen_id }} button { width: 36px; height: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-hero-slideshow-{{ ai_gen_id }} *, .ai-hero-slideshow-{{ ai_gen_id }} *::before, .ai-hero-slideshow-{{ ai_gen_id }} *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+{% endstyle %}
+
+<hero-slideshow-{{ ai_gen_id }} class="ai-hero-slideshow-{{ ai_gen_id }}" data-autoplay="true" {{ block.shopify_attributes }}>
+  {% for i in (1..3) %}
+    {% liquid
+      assign image_key = 'slide_' | append: i | append: '_image'
+      assign heading_key = 'slide_' | append: i | append: '_heading'
+      assign text_key = 'slide_' | append: i | append: '_text'
+      assign button_key = 'slide_' | append: i | append: '_button'
+      assign link_key = 'slide_' | append: i | append: '_link'
+      assign slide_image = block.settings[image_key]
+      assign slide_heading = block.settings[heading_key]
+      assign slide_text = block.settings[text_key]
+      assign slide_button = block.settings[button_key]
+      assign slide_link = block.settings[link_key]
+    %}
+    <div class="ai-hero-slideshow__slide-{{ ai_gen_id }}" data-active="{% if forloop.first %}true{% else %}false{% endif %}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}" role="group" aria-roledescription="slide" aria-label="Slide {{ i }} of 3">
+      <div class="ai-hero-slideshow__image-wrap-{{ ai_gen_id }}">
+        {% if slide_image %}
+          <img src="{{ slide_image | image_url: width: 2400 }}" alt="{{ slide_image.alt | escape }}" width="{{ slide_image.width }}" height="{{ slide_image.height }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+        {% else %}
+          <div class="ai-hero-slideshow__placeholder-{{ ai_gen_id }}">
+            {{ 'hero-apparel-1' | placeholder_svg_tag }}
+            <span class="ai-hero-slideshow__empty-{{ ai_gen_id }}">Add an image for slide {{ i }}</span>
+          </div>
+        {% endif %}
+      </div>
+      {% if slide_heading != blank or slide_text != blank or slide_button != blank %}
+        <div class="ai-hero-slideshow__content-{{ ai_gen_id }}">
+          {% if slide_heading != blank %}<h2 class="ai-hero-slideshow__heading-{{ ai_gen_id }}">{{ slide_heading | escape }}</h2>{% endif %}
+          {% if slide_text != blank %}<div class="ai-hero-slideshow__text-{{ ai_gen_id }}">{{ slide_text | escape | newline_to_br }}</div>{% endif %}
+          {% if slide_button != blank and slide_link != blank %}<a class="ai-hero-slideshow__button-{{ ai_gen_id }}" href="{{ slide_link }}">{{ slide_button | escape }}</a>{% elsif slide_button != blank %}<span class="ai-hero-slideshow__button-{{ ai_gen_id }}">{{ slide_button | escape }}</span>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+  <div class="ai-hero-slideshow__controls-{{ ai_gen_id }}" aria-label="Slideshow controls">
+    <button type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div class="ai-hero-slideshow__indicators-{{ ai_gen_id }}" aria-label="Choose a slide">
+      {% for i in (1..3) %}<button class="ai-hero-slideshow__indicator-{{ ai_gen_id }}" type="button" data-slide="{{ forloop.index0 }}" aria-label="Go to slide {{ i }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}
+    </div>
+    <button type="button" data-next aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button type="button" data-toggle aria-label="Pause slideshow"><svg data-pause-icon viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg><svg data-play-icon viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="m8 5 12 7-12 7z"/></svg></button>
+  </div>
+</hero-slideshow-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    const tagName = 'hero-slideshow-{{ ai_gen_id }}';
+    if (customElements.get(tagName)) return;
+    class HeroSlideshow extends HTMLElement {
+      connectedCallback() {
+        this.slides = Array.from(this.querySelectorAll('.ai-hero-slideshow__slide-{{ ai_gen_id }}'));
+        this.dots = Array.from(this.querySelectorAll('[data-slide]'));
+        this.index = 0;
+        this.paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.timer = null;
+        this.addEventListener('click', (event) => {
+          if (event.target.closest('[data-prev]')) this.show(this.index - 1);
+          if (event.target.closest('[data-next]')) this.show(this.index + 1);
+          const dot = event.target.closest('[data-slide]');
+          if (dot) this.show(Number(dot.dataset.slide));
+          if (event.target.closest('[data-toggle]')) this.togglePlayback();
+        });
+        this.querySelector('[data-toggle]').setAttribute('aria-label', this.paused ? 'Play slideshow' : 'Pause slideshow');
+        this.updatePlaybackIcon();
+        if (!this.paused) this.start();
+      }
+      disconnectedCallback() { window.clearInterval(this.timer); }
+      show(index) {
+        this.index = (index + this.slides.length) % this.slides.length;
+        this.slides.forEach((slide, i) => {
+          const active = i === this.index;
+          slide.dataset.active = active ? 'true' : 'false';
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+        this.dots.forEach((dot, i) => dot.setAttribute('aria-current', i === this.index ? 'true' : 'false'));
+        if (!this.paused) this.start();
+      }
+      start() {
+        window.clearInterval(this.timer);
+        this.timer = window.setInterval(() => this.show(this.index + 1), 5000);
+      }
+      togglePlayback() {
+        this.paused = !this.paused;
+        if (this.paused) window.clearInterval(this.timer); else this.start();
+        this.querySelector('[data-toggle]').setAttribute('aria-label', this.paused ? 'Play slideshow' : 'Pause slideshow');
+        this.updatePlaybackIcon();
+      }
+      updatePlaybackIcon() {
+        this.querySelector('[data-pause-icon]').hidden = this.paused;
+        this.querySelector('[data-play-icon]').hidden = !this.paused;
+      }
+    }
+    customElements.define(tagName, HeroSlideshow);
+  })();
+</script>
+
 {% schema %}
- {
-   "name": "AI_Block",
-   "tag": "shopify-ai-generated-block"
- }
+{
+  "name": "Three-image hero",
+  "settings": [
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "header", "content": "Slide 1" },
+    { "type": "image_picker", "id": "slide_1_image", "label": "Image" },
+    { "type": "text", "id": "slide_1_heading", "label": "Heading" },
+    { "type": "textarea", "id": "slide_1_text", "label": "Text" },
+    { "type": "text", "id": "slide_1_button", "label": "Button label" },
+    { "type": "url", "id": "slide_1_link", "label": "Button link" },
+    { "type": "header", "content": "Slide 2" },
+    { "type": "image_picker", "id": "slide_2_image", "label": "Image" },
+    { "type": "text", "id": "slide_2_heading", "label": "Heading" },
+    { "type": "textarea", "id": "slide_2_text", "label": "Text" },
+    { "type": "text", "id": "slide_2_button", "label": "Button label" },
+    { "type": "url", "id": "slide_2_link", "label": "Button link" },
+    { "type": "header", "content": "Slide 3" },
+    { "type": "image_picker", "id": "slide_3_image", "label": "Image" },
+    { "type": "text", "id": "slide_3_heading", "label": "Heading" },
+    { "type": "textarea", "id": "slide_3_text", "label": "Text" },
+    { "type": "text", "id": "slide_3_button", "label": "Button label" },
+    { "type": "url", "id": "slide_3_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Three-image hero" }],
+  "tag": null,
+  "class": "three-image-hero"
+}
 {% endschema %}
