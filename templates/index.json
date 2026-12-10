@@ -169,15 +169,15 @@
         "cat-home-living": {
           "type": "category",
           "settings": {
-            "collection": "home-kitchen",
+            "collection": "home-living",
             "label": "Home & Kitchen"
           }
         },
         "cat-electronics": {
           "type": "category",
           "settings": {
-            "collection": "electronics-gadgets",
-            "label": "Electronics"
+            "collection": "electronics-gadgets-gbg-bargain-shop",
+            "label": "Electronics & Gadget"
           }
         }
       },
