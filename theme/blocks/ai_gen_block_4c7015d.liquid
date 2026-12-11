@@ -17,10 +17,7 @@
   .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__slide-{{ ai_gen_id }} {
     position: relative;
     display: none;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 88vh;
-    min-height: 0;
+    min-height: clamp(300px, 48vw, 680px);
     align-items: center;
     justify-content: center;
   }
@@ -29,7 +26,7 @@
   .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__image-wrap-{{ ai_gen_id }} img {
     position: absolute; inset: 0; width: 100%; height: 100%;
   }
-  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__image-wrap-{{ ai_gen_id }} img { object-fit: contain; }
+  .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__image-wrap-{{ ai_gen_id }} img { object-fit: cover; }
   .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__placeholder-{{ ai_gen_id }} { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #153461; }
   .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__placeholder-{{ ai_gen_id }} svg { width: 100%; height: 100%; object-fit: cover; opacity: .45; }
   .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__empty-{{ ai_gen_id }} { position: absolute; bottom: 24px; left: 24px; color: #FFFFFF; font-size: 14px; }
@@ -46,9 +43,9 @@
   .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__indicator-{{ ai_gen_id }} { width: 12px; height: 12px; padding: 0; border: 1px solid #FFFFFF; background: transparent; }
   .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__indicator-{{ ai_gen_id }}[aria-current="true"] { background: #FFD60A; border-color: #FFD60A; }
   @media (max-width: 749px) {
-    .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__slide-{{ ai_gen_id }} { min-height: 0; max-height: none; }
-      .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__content-{{ ai_gen_id }} { width: 100%; padding: 24px 22px 64px; }
-    .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__controls-{{ ai_gen_id }} { position: relative; right: auto; bottom: auto; gap: 6px; justify-content: center; border-radius: 0; padding: 8px; }
+    .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__slide-{{ ai_gen_id }} { min-height: 440px; }
+    .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__content-{{ ai_gen_id }} { width: 100%; padding: 190px 22px 92px; }
+    .ai-hero-slideshow-{{ ai_gen_id }} .ai-hero-slideshow__controls-{{ ai_gen_id }} { right: 12px; bottom: 12px; gap: 6px; }
     .ai-hero-slideshow-{{ ai_gen_id }} button { width: 36px; height: 36px; }
   }
   @media (prefers-reduced-motion: reduce) {
