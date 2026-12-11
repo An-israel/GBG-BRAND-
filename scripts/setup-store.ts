@@ -306,14 +306,18 @@ async function setupMenus() {
   const shopChildren = clean([
     categoryItem('bags-accessories'), categoryItem('shoes'), categoryItem('jewellery-watches'), categoryItem('fashion'),
     categoryItem('home-kitchen'), categoryItem('electronics-gadgets'), categoryItem('beauty-personal-care'),
+    categoryItem('perfumes'), categoryItem('christmas-gifts'),
     col('under-5', 'Bargains / Clearance', clean([col('under-5'), col('clearance'), col('last-chance')])),
     url('Shop all', '/collections/all'),
   ]);
-  // Launch pack header: Shop, New Arrivals, Clearance, Visit Us (Help lives in the footer).
+  // Client direction (v1.4.0): no drop-down – the five main categories sit side by side in the header,
+  // then Visit Us. Same order as the theme's built-in menu (snippets/nav-tree.liquid).
   const main = clean([
-    { title: 'Shop', type: 'HTTP', url: '/collections/all', items: shopChildren },
-    col('new-arrivals', 'New Arrivals') ?? url('New Arrivals', '/collections/all?sort_by=created-descending'),
-    col('clearance', 'Clearance') ?? col('last-chance', 'Clearance') ?? col('under-5', 'Clearance'),
+    col('fashion', 'Fashion Clearance'),
+    col('jewellery-watches', 'Jewellery'),
+    col('bags-accessories', 'Bags & Accessories'),
+    col('perfumes', 'Perfumes'),
+    col('christmas-gifts', 'Christmas Gifts'),
     page('visit-our-shop', 'Visit Us') ?? url('Visit Us', '/#visit'),
   ]);
   const footer = clean([page('contact', 'Contact us'), page('faqs', 'FAQs'), page('shipping-delivery', 'Delivery'), page('click-and-collect', 'Click & Collect'), url('Returns & refunds', '/policies/refund-policy'), page('about', 'About us')]);

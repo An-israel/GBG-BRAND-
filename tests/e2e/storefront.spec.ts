@@ -99,14 +99,15 @@ test('product page has price, condition, structured data and honest stock', asyn
   expect(product.offers[0].itemCondition).toMatch(/schema.org\/(New|Used)Condition/);
 });
 
-test('the map does not load until asked (no third-party request before consent)', async ({ page }) => {
-  const google: string[] = [];
-  page.on('request', (r) => { if (/google\.com\/maps/.test(r.url())) google.push(r.url()); });
+test('the map shows straight away on the Visit page, with an Open in Google Maps link', async ({ page }) => {
   await page.goto(url('/pages/visit-our-shop', '/visit'));
-  await page.waitForTimeout(500);
-  expect(google).toHaveLength(0);
-  await page.getByRole('button', { name: 'Show map' }).click();
-  await expect(page.locator('[data-map] iframe')).toHaveAttribute('src', /google\.com\/maps/);
+  const frame = page.locator('[data-map] iframe');
+  // it loads by itself as the visitor reaches it – no button to press
+  await frame.scrollIntoViewIfNeeded();
+  await expect(frame).toHaveAttribute('src', /google\.com\/maps\?q=.*Prescot/);
+  await expect(frame).toHaveAttribute('title', /Map showing GBG Bargain Shop/);
+  await expect(page.getByRole('link', { name: /Open in Google Maps/ })).toHaveAttribute('href', /google\.com\/maps/);
+  await expect(page.getByRole('button', { name: 'Show map' })).toHaveCount(0);
 });
 
 test('empty search has a helpful on-brand state', async ({ page }) => {

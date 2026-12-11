@@ -10,10 +10,8 @@ gem install liquid
 ruby tools/shopify-liquid/header_menu.rb
 ```
 
-Expected:
+Expected (v1.4.0: the five categories side by side, no drop-down – the same in every store situation, because a
+category that isn't created yet still shows, as a search for its name):
 ```
-empty store                                TOP MENU: ["Shop", "Visit Us"]
-store with products, no GBG collections    TOP MENU: ["Shop", "New Arrivals", "Visit Us"]
-store where looping collections errors     TOP MENU: ["Shop", "Visit Us"]
-set-up store                               TOP MENU: ["Shop", "New Arrivals", "Clearance", "Visit Us"]
+TOP MENU: ["Fashion Clearance", "Jewellery", "Bags & Accessories", "Perfumes", "Christmas Gifts", "Visit Us"]
 ```

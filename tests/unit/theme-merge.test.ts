@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isEditorFile, mergeSectionFile, mergeSettingsData, nextSyncState, parseShopifyJson } from '../../scripts/lib/theme-merge.js';
+import { isEditorFile, mergeSectionFile, upgradeHomeCategories, mergeSettingsData, nextSyncState, parseShopifyJson } from '../../scripts/lib/theme-merge.js';
 
 const repoIndex = {
   sections: {
@@ -85,5 +85,36 @@ describe('renames between versions', () => {
     expect(b.b.settings).toEqual({ collection: 'fashion', label: 'Fashion' });
     expect(b.c.settings).toEqual({ collection: 'home-kitchen', label: 'Our homeware' }); // her own label kept
     expect(report.renamed?.length).toBe(4);
+  });
+});
+
+describe('v1.4.0 home page categories', () => {
+  const tiles = (handles: string[], extra: Record<string, any> = {}) => ({
+    type: 'category-grid', settings: { heading: 'Shop by category' },
+    blocks: Object.fromEntries(handles.map((h) => [`c-${h}`, { type: 'category', settings: { collection: h, label: h, ...(extra[h] ?? {}) } }])),
+    block_order: handles.map((h) => `c-${h}`),
+  });
+  const repo = { sections: { categories: tiles(['fashion', 'jewellery-watches', 'bags-accessories', 'perfumes', 'christmas-gifts']) }, order: ['categories'] };
+  const v13 = ['bags-accessories', 'shoes', 'jewellery-watches', 'fashion', 'home-kitchen', 'electronics-gadgets'];
+
+  it('swaps the six untouched v1.3.0 tiles for the five new ones and keeps her photos', () => {
+    const live = { sections: { categories: tiles(v13, { 'bags-accessories': { image: 'shopify://shop_images/her-bags.jpg' } }) }, order: ['categories'] };
+    const { result, report } = mergeSectionFile('templates/index.json', repo, live, ['categories']);
+    const b = result.sections.categories;
+    expect(b.block_order.map((id: string) => b.blocks[id].settings.collection)).toEqual(['fashion', 'jewellery-watches', 'bags-accessories', 'perfumes', 'christmas-gifts']);
+    expect(b.blocks['c-bags-accessories'].settings.image).toBe('shopify://shop_images/her-bags.jpg');
+    expect(report.renamed?.some((r) => r.startsWith('categories:'))).toBe(true);
+  });
+  it('leaves tiles alone once she has changed the list herself', () => {
+    const live = { sections: { categories: tiles(['bags-accessories', 'shoes', 'fashion']) }, order: ['categories'] };
+    const before = JSON.stringify(live);
+    expect(upgradeHomeCategories(JSON.parse(before), repo)).toEqual([]);
+    const { result } = mergeSectionFile('templates/index.json', repo, live, ['categories']);
+    expect(Object.keys(result.sections.categories.blocks)).toEqual(['c-bags-accessories', 'c-shoes', 'c-fashion']);
+  });
+  it('does not shorten the full category names any more', () => {
+    const live = { sections: { categories: tiles(['bags-accessories'], { 'bags-accessories': { label: 'Bags & Accessories' } }) }, order: ['categories'] };
+    const { result } = mergeSectionFile('templates/index.json', repo, live, ['categories']);
+    expect(result.sections.categories.blocks['c-bags-accessories'].settings.label).toBe('Bags & Accessories');
   });
 });

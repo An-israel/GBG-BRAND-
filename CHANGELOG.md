@@ -2,6 +2,22 @@
 
 All notable changes to the GBG Bargain Shop theme and scripts. Versions follow semantic versioning; each release is tagged `vX.Y.Z`.
 
+## [1.4.0] – 2026-12-11
+Client direction (Mrs. Lamy): sliding home page banner, Christmas flyer, her category list with prices, the map, a menu without a drop-down, and the logo.
+### Added
+- **Home page banner slides** between up to three slides: 1) the shop banner as before, 2) **The Big Christmas Clearout** (11–19 December 2026, up to 70% off) rebuilt with live text on the gift-box photo, so it is sharp on every screen and editable in the theme editor (hides itself the day after its *Hide the slide after* date), 3) **her own flyer** – upload an image under Hero → *Slide 3*; hidden until she does. Arrows, dots, swipe, a Pause button, stops on hover/focus, and stays still for visitors who ask their device to reduce motion.
+- **Shop our collections** band (new section, navy panel with five cards and yellow *From £x* pills) under the banner.
+- **Perfumes** and **Christmas Gifts** categories (`perfumes`, `christmas-gifts`) in `config/collections.json`, the Create categories button and the Shopify menu set-up.
+- The supplied **GBG logo** (`theme/assets/gbg-logo.png`, transparent) is used in the header, footer and Christmas slide until a logo is uploaded in Theme settings.
+- Category tiles can show a **price line** and a picture until a photo exists; categories not yet created still show (as a search for their name) so the menu and tiles are never short.
+### Changed
+- **Top menu has no drop-down:** *Fashion Clearance · Jewellery · Bags & Accessories · Perfumes · Christmas Gifts · Visit Us*, side by side. Other categories (Shoes, Home & Kitchen, Electronics, Beauty), deals and Help stay in the phone menu, footer and site map. On phones the five categories come first in the quick links.
+- Home page "Shop by category" is now the five tiles with prices from the client's note: Fashion from £3 · Jewellery from £1 · Bags & Accessories from £5 · Perfumes from £5 · Christmas Gifts (*Under £25* – to confirm).
+- **Map shows straight away** on the home page and Visit Us page (it used to wait for a "Show map" button, which looked like a missing map). Added an "Open in Google Maps" link; cookie policy updated.
+- Updating an existing theme swaps her six untouched v1.3.0 home tiles for the five new ones (photos kept); tiles she has changed herself are left alone. Tile labels *Bags & Accessories* / *Jewellery & Watches* are no longer shortened by the updater.
+### Removed
+- The click-to-load map script and the "Shop" mega menu from the built-in desktop header (a Shopify menu with sub-items still gets drop-downs).
+
 ## [1.3.0] – 2026-11-19
 Client direction (Mrs. Lamy): the categories must be in place **before** any product is uploaded, exactly as the launch pack site map.
 ### Changed

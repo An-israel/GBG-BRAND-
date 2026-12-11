@@ -11,6 +11,7 @@ module Stubs
   def image_tag(u, *a) = "<img src=\"#{u}\">"
   def money(c) = format('£%.2f', c.to_f / 100)
   def placeholder_svg_tag(*a) = '<svg></svg>'
+  def asset_url(n) = "/assets/#{n}"
   def pluralize(n, a, b) = (n.to_i == 1 ? a : b)
 end
 Liquid::Environment.default.register_filter(Stubs)

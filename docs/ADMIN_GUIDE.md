@@ -15,6 +15,9 @@ Click any section on the left to edit it. **Save** (top right) publishes the cha
 |---|---|
 | Change the yellow announcement bar | Header group → **Announcement bar** → message. Optional **End date** – `2026-12-05` or `05/12/2026` – hides it automatically after that day. Up to 3 messages: computers show them side by side, phones take turns every 6 seconds (with an arrow to skip). Only genuine messages. |
 | Change hero photos / headline / buttons | Home page → **Hero**. Use real product photos (square, 1200 px+). Price tag text must be the real current price. |
+| Add the third banner slide (your own flyer) | Home page → **Hero** → scroll to **Slide 3 – your own flyer** → upload a wide image (1920 × 1080). Add a phone version if you like. The slide appears as soon as there is an image. |
+| Christmas Clearout slide: change words, dates, or hide it | Home page → **Hero** → **Slide 2 – Big Christmas Clearout**. It switches itself off the day after the *Hide the slide after* date (19 Dec 2026). |
+| Change the category tiles and their prices | Home page → **Shop our collections** and **Shop by category** → click a card → edit *Price line* and *Photo*. Delete either section if you only want one. |
 | Change category tiles | Home page → **Category grid** → each Category → choose collection / image. Empty categories show a *Coming soon* badge (Theme settings → Categories). |
 | Change featured products | Home page → **Featured products** → each tab → collection. |
 | Switch "UK delivery" / "Free Liverpool collection" claims on or off | ⚙ **Theme settings → Trust claims**. Only switch on what is really set up. These switches also control the delivery note on product pages and in the basket, and the Click & Collect box in Visit Us. |

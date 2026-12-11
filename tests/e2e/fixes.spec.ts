@@ -94,13 +94,12 @@ test('#19 fast double tap on + adds up to one request for the final quantity', a
   expect(sent[0]).toBe(3);
 });
 
-test('#23 desktop menus open on hover', async ({ page, isMobile }) => {
+test('#23 desktop menu (v1.4.0): no drop-downs – hovering the categories opens nothing', async ({ page, isMobile }) => {
   test.skip(isMobile, 'desktop only');
   await page.goto('/index');
-  await page.locator('.nav__details summary').first().hover();
-  await expect(page.locator('.nav__details[open]')).toHaveCount(1);
-  await page.mouse.move(700, 600);
-  await expect(page.locator('.nav__details[open]')).toHaveCount(0);
+  await page.locator('.header__nav .nav__link').first().hover();
+  await expect(page.locator('.nav__details')).toHaveCount(0);
+  await expect(page.locator('.nav__panel')).toHaveCount(0);
 });
 
 test('#36 size picker: sold-out size disables the button, another size re-enables it', async ({ page }) => {

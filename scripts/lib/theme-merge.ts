@@ -56,15 +56,46 @@ export const COLLECTION_RENAMES: Record<string, string> = {
   'home-living': 'home-kitchen',
   electronics: 'electronics-gadgets',
 };
-/** Home page tile labels follow the launch pack (Bags, Shoes, Jewellery, Fashion, Home & Kitchen, Electronics). */
+/**
+ * Label renames. v1.4.0: 'Bags & Accessories' / 'Jewellery & Watches' / 'Electronics & Gadgets' are no longer
+ * shortened – the home page and menu now use the full names, so they must be left alone.
+ */
 export const LABEL_RENAMES: Record<string, string> = {
   Clothing: 'Fashion',
   'Home & Living': 'Home & Kitchen',
-  'Bags & Accessories': 'Bags',
-  'Jewellery & Watches': 'Jewellery',
-  'Electronics & Gadgets': 'Electronics',
   'Visit Our Shop': 'Visit Our Liverpool Store',
 };
+
+/** The six home page tiles every store had until v1.3.0 (in this order). */
+const V13_DEFAULT_TILES = ['bags-accessories', 'shoes', 'jewellery-watches', 'fashion', 'home-kitchen', 'electronics-gadgets'];
+
+/**
+ * v1.4.0: the home page category tiles become the five the client asked for (Fashion Clearance, Jewellery,
+ * Bags & Accessories, Perfumes, Christmas Gifts, each with its price line).
+ * Only done when her tiles are still exactly the six v1.3.0 defaults – if she has changed the list herself
+ * it is left alone. Photos she uploaded for a category that stays are carried over.
+ */
+export function upgradeHomeCategories(result: Json, repo: Json): string[] {
+  const sec = result.sections?.categories;
+  const repoSec = repo.sections?.categories;
+  if (!sec || !repoSec || sec.type !== 'category-grid' || repoSec.type !== 'category-grid') return [];
+  const order: string[] = Array.isArray(sec.block_order) ? sec.block_order : Object.keys(sec.blocks ?? {});
+  const handles = order.map((id) => sec.blocks?.[id]?.settings?.collection);
+  const untouched = handles.length === V13_DEFAULT_TILES.length && V13_DEFAULT_TILES.every((h, i) => handles[i] === h);
+  if (!untouched) return [];
+  const photos: Record<string, unknown> = {};
+  for (const id of order) {
+    const st = sec.blocks[id].settings ?? {};
+    if (st.image) photos[st.collection] = st.image;
+  }
+  sec.blocks = clone(repoSec.blocks ?? {});
+  sec.block_order = clone(repoSec.block_order ?? Object.keys(sec.blocks));
+  for (const b of Object.values<Json>(sec.blocks)) {
+    const img = photos[b.settings?.collection];
+    if (img) b.settings.image = img;
+  }
+  return ['categories: home page tiles → Fashion Clearance · Jewellery · Bags & Accessories · Perfumes · Christmas Gifts'];
+}
 
 /** Apply COLLECTION_RENAMES / LABEL_RENAMES to every section and block setting. Returns what changed. */
 export function applyRenames(json: Json): string[] {
@@ -99,6 +130,7 @@ export function mergeSectionFile(file: string, repo: Json, live: Json | null, de
   const result = clone(live);
   result.sections = result.sections || {};
   report.renamed = applyRenames(result);
+  if (file === 'templates/index.json') report.renamed.push(...upgradeHomeCategories(result, repo));
   result.order = Array.isArray(result.order) ? result.order : Object.keys(result.sections);
   // First sync of a theme that was uploaded as a zip: everything currently in the repo
   // and also in her theme counts as delivered; sections missing from her theme are new.

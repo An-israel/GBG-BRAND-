@@ -14,7 +14,11 @@ first, then products are put into it. This is how that works.
 | **Home & Kitchen** | Cookware · Storage · Household Essentials | `/collections/home-kitchen` |
 | **Electronics & Gadgets** | Speakers · Small Electronics · Accessories | `/collections/electronics-gadgets` |
 | **Beauty & Personal Care** | – | `/collections/beauty-personal-care` |
+| **Perfumes** (v1.4.0) | – | `/collections/perfumes` |
+| **Christmas Gifts** (v1.4.0) | – | `/collections/christmas-gifts` |
 | **Bargains / Clearance** | Under £5 · Clearance · Last Chance | `/collections/under-5`, `/collections/clearance`, `/collections/last-chance` |
+
+The top menu shows five categories side by side – **Fashion Clearance** (`fashion`) · **Jewellery** (`jewellery-watches`) · **Bags & Accessories** · **Perfumes** · **Christmas Gifts** – then **Visit Us**. There is no drop-down; the other categories stay in the phone menu, footer and site map.
 
 Plus **New Arrivals** and **Best Bargains** (used on the home page and in the menu).
 The full list, with descriptions and SEO text, is in `config/collections.json` – the one place to change it.
