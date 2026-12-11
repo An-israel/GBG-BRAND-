@@ -4,14 +4,21 @@
   {%- for block in section.blocks -%}
     {%- assign c = block.settings.collection -%}
     {%- assign tile_ok = false -%}
+    {%- assign tile_url = '' -%}
     {%- if c != blank -%}
+      {%- assign tile_url = c.url -%}
       {%- if c.products_count > 0 or settings.show_empty_categories -%}{%- assign tile_ok = true -%}{%- endif -%}
+    {%- elsif block.settings.label != blank -%}
+      {%- comment -%} The category isn't created in Shopify yet ("Create categories" not run): still show the tile, as a search for it. {%- endcomment -%}
+      {%- assign tile_ok = true -%}
+      {%- assign tile_q = block.settings.label | url_encode -%}
+      {%- assign tile_url = routes.search_url | append: '?q=' | append: tile_q -%}
     {%- endif -%}
     {%- if tile_ok -%}
       {%- assign real_tiles = real_tiles | plus: 1 -%}
       {%- assign tile_image = block.settings.image | default: c.featured_image | default: c.products.first.featured_media.preview_image -%}
       <li class="category-tile reveal" {{ block.shopify_attributes }}>
-        <a href="{{ c.url }}" class="category-tile__link">
+        <a href="{{ tile_url }}" class="category-tile__link">
           <span class="category-tile__media">
             {%- if tile_image -%}
               {{ tile_image | image_url: width: 600 | image_tag:
@@ -21,12 +28,15 @@
                 alt: '',
                 class: 'category-tile__img'
               }}
+            {%- elsif block.settings.icon != blank and block.settings.icon != 'none' -%}
+              <span class="category-tile__fallback">{% render 'icon', name: block.settings.icon %}</span>
             {%- else -%}
               {{ 'collection-1' | placeholder_svg_tag: 'category-tile__img placeholder-svg' }}
             {%- endif -%}
           </span>
-          {%- if c.products_count == 0 -%}<span class="category-tile__soon">Coming soon</span>{%- endif -%}
+          {%- if c != blank and c.products_count == 0 -%}<span class="category-tile__soon">Coming soon</span>{%- endif -%}
           <span class="category-tile__label">{{ block.settings.label | default: c.title | escape }} {% render 'icon', name: 'arrow' %}</span>
+          {%- if block.settings.price_label != blank -%}<span class="category-tile__price">{{ block.settings.price_label | escape }}</span>{%- endif -%}
         </a>
       </li>
     {%- elsif request.design_mode -%}
@@ -99,7 +109,22 @@
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
         { "type": "text", "id": "label", "label": "Label (optional)" },
-        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Upload the shop's own photo for this category (square works best). Until then a product photo from the category is used." }
+        { "type": "text", "id": "price_label", "label": "Price line (optional)", "info": "For example \"From £3\". Must be a real price in the shop." },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Upload the shop's own photo for this category (square works best). Until then a product photo from the category is used." },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Picture shown until there is a photo",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "Plain grey" },
+            { "value": "shirt", "label": "Clothes" },
+            { "value": "gem", "label": "Jewellery" },
+            { "value": "bag", "label": "Bag" },
+            { "value": "perfume", "label": "Perfume" },
+            { "value": "gift", "label": "Gift" }
+          ]
+        }
       ]
     }
   ],

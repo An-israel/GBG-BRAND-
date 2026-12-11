@@ -59,21 +59,33 @@
   # Categories come first: with "Show categories before products" on (theme settings), every
   # category that has been created shows even while it is still empty ("New stock coming soon").
   assign show_empty = settings.show_empty_categories
-  assign cats = 'bags-accessories|Bags & Accessories|handbags,backpacks,purses,travel;shoes|Shoes|womens-shoes,mens-shoes,kids-shoes;jewellery-watches|Jewellery & Watches|earrings,necklaces,bracelets,watches;fashion|Fashion|womens-fashion,mens-fashion,kids-fashion;home-kitchen|Home & Kitchen|cookware,storage,household-essentials;electronics-gadgets|Electronics & Gadgets|speakers,small-electronics,tech-accessories;beauty-personal-care|Beauty & Personal Care|' | split: ';'
+  # The first five (marked "top") are the header menu, side by side with no drop-down (client direction, v1.4.0).
+  # The rest stay in the phone menu, footer and site map. Fields: handle|menu label|sub-collections|top
+  assign cats = 'fashion|Fashion Clearance|womens-fashion,mens-fashion,kids-fashion|top;jewellery-watches|Jewellery|earrings,necklaces,bracelets,watches|top;bags-accessories|Bags & Accessories|handbags,backpacks,purses,travel|top;perfumes|Perfumes||top;christmas-gifts|Christmas Gifts||top;shoes|Shoes|womens-shoes,mens-shoes,kids-shoes;home-kitchen|Home & Kitchen|cookware,storage,household-essentials;electronics-gadgets|Electronics & Gadgets|speakers,small-electronics,tech-accessories;beauty-personal-care|Beauty & Personal Care|' | split: ';'
 
   assign shop_rows = ''
   assign shown_cats = 0
   for cat in cats
     assign parts = cat | split: '|'
     assign c = collections[parts[0]]
+    assign cat_flag = ''
+    if parts[3] == 'top'
+      assign cat_flag = 'top'
+    endif
     if c.handle == blank
+      # A header category that hasn't been created in Shopify yet still shows, as a search for it,
+      # so the menu is never short. It switches to the real category page once "Create categories" has run.
+      if cat_flag == 'top'
+        assign search_term = parts[1] | url_encode
+        assign shop_rows = shop_rows | append: '^^2~~shop~~' | append: parts[1] | append: '~~' | append: routes.search_url | append: '?q=' | append: search_term | append: '~~top'
+      endif
       continue
     endif
     if c.products_count == 0 and show_empty != true
       continue
     endif
     assign shown_cats = shown_cats | plus: 1
-    assign shop_rows = shop_rows | append: '^^2~~shop~~' | append: parts[1] | append: '~~' | append: c.url | append: '~~'
+    assign shop_rows = shop_rows | append: '^^2~~shop~~' | append: parts[1] | append: '~~' | append: c.url | append: '~~' | append: cat_flag
     assign subs = parts[2] | split: ','
     for h in subs
       assign sc = collections[h]
@@ -87,7 +99,7 @@
     endfor
   endfor
 
-  # The GBG categories haven't been created yet (fresh store, or the old DBS collections):
+  # The GBG categories haven't been created yet (fresh store, or old collections left over from a previous shop):
   # list whatever real collections have products instead.
   if shown_cats == 0
     for c in collections limit: 50

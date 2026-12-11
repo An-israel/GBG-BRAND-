@@ -1,6 +1,10 @@
 {%- comment -%}
-  Hero: headline, body, two buttons and a collage of real product photos.
-  The first image is preloaded (LCP) with fetchpriority="high".
+  Hero slider (v1.4.0). Up to three slides that slide in one after another:
+    1. the shop's headline, buttons and a collage of real product photos (the original hero)
+    2. the Big Christmas Clearout flyer, built from live text (editable, sharp on every screen);
+       it hides itself after its end date
+    3. a flyer image the owner uploads later (Theme editor -> Hero -> Slide 3); not shown until she does
+  The first image of slide 1 is preloaded (LCP) with fetchpriority="high".
 {%- endcomment -%}
 {%- liquid
   # Photos: the owner's uploaded "Product photo" blocks come first. Any empty slots
@@ -38,6 +42,52 @@
     assign show_placeholders = true
     assign image_count = 4
   endif
+
+  # ---------- Slider: which slides are live ----------
+  assign today_num = 'now' | date: '%Y%m%d' | plus: 0
+  assign s2_on = section.settings.slide2_enabled
+  assign s2_end_raw = section.settings.slide2_end_date | strip
+  if s2_on and s2_end_raw != blank
+    # End date: YYYY-MM-DD or UK DD/MM/YYYY. The slide hides the day after. Anything else is ignored.
+    assign end_iso = ''
+    if s2_end_raw contains '/'
+      assign d_parts = s2_end_raw | split: '/'
+      if d_parts.size == 3 and d_parts[2].size == 4
+        assign d_dd = d_parts[0] | prepend: '0' | slice: -2, 2
+        assign d_mm = d_parts[1] | prepend: '0' | slice: -2, 2
+        assign end_iso = d_parts[2] | append: '-' | append: d_mm | append: '-' | append: d_dd
+      endif
+    else
+      assign d_parts = s2_end_raw | split: '-'
+      if d_parts.size == 3 and d_parts[0].size == 4
+        assign d_dd = d_parts[2] | prepend: '0' | slice: -2, 2
+        assign d_mm = d_parts[1] | prepend: '0' | slice: -2, 2
+        assign end_iso = d_parts[0] | append: '-' | append: d_mm | append: '-' | append: d_dd
+      endif
+    endif
+    if end_iso != blank
+      assign end_num = end_iso | remove: '-' | plus: 0
+      if end_num > 0 and today_num > end_num
+        assign s2_on = false
+      endif
+    endif
+  endif
+  assign s3_on = false
+  if section.settings.slide3_image != blank
+    assign s3_on = true
+  endif
+  assign s3_placeholder = false
+  if s3_on == false and request.design_mode
+    assign s3_placeholder = true
+  endif
+  assign slide_total = 1
+  if s2_on
+    assign slide_total = slide_total | plus: 1
+  endif
+  if s3_on or s3_placeholder
+    assign slide_total = slide_total | plus: 1
+  endif
+  assign shop_url = section.settings.slide2_link | default: collections['clearance'].url | default: routes.all_products_collection_url
   assign visit_url = routes.root_url | append: '#visit'
   if pages['visit-our-shop'].url != blank
     assign visit_url = pages['visit-our-shop'].url
@@ -51,7 +101,10 @@
     endif
   endif
 -%}
-<section class="hero{% if section.settings.show_stripe %} hero--stripe{% endif %}{% if image_count == 0 %} hero--text-only{% endif %}" aria-labelledby="HeroHeading-{{ section.id }}">
+<hero-slider class="hero-slider" data-slides="{{ slide_total }}"{% if section.settings.slider_autoplay and request.design_mode == false %} data-autoplay="{{ section.settings.slider_seconds | default: 6 }}"{% endif %}{% if request.design_mode %} data-design{% endif %} role="region" aria-roledescription="carousel" aria-label="Featured offers">
+<div class="hero-slider__track" data-slider-track tabindex="-1">
+<div class="hero-slider__slide" role="group" aria-roledescription="slide" aria-label="1 of {{ slide_total }}" data-slide>
+<div class="hero{% if section.settings.show_stripe %} hero--stripe{% endif %}{% if image_count == 0 %} hero--text-only{% endif %}" role="group" aria-labelledby="HeroHeading-{{ section.id }}">
   <div class="container hero__grid">
     <div class="hero__copy reveal">
       {%- if section.settings.eyebrow != blank -%}<p class="eyebrow eyebrow--light">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
@@ -143,7 +196,105 @@
     </div>
     {%- endif -%}
   </div>
-</section>
+</div>
+</div>
+
+{%- comment -%} ---------- Slide 2: The Big Christmas Clearout ---------- {%- endcomment -%}
+{%- if s2_on -%}
+  {%- liquid
+    if section.settings.slide2_image != blank
+      assign s2_bg = section.settings.slide2_image | image_url: width: 1600
+      assign s2_bg_set = section.settings.slide2_image | image_url: width: 800 | append: ' 800w, ' | append: s2_bg | append: ' 1600w'
+    else
+      assign s2_bg = 'christmas-gifts.jpg' | asset_url
+      assign s2_bg_set = 'christmas-gifts-800.jpg' | asset_url | append: ' 800w, ' | append: s2_bg | append: ' 1280w'
+    endif
+    assign s2_cta = section.settings.slide2_button_label
+  -%}
+<div class="hero-slider__slide" role="group" aria-roledescription="slide" aria-label="2 of {{ slide_total }}" data-slide>
+  <div class="hero-xmas hero--stripe">
+    {%- comment -%} Loaded by theme.js after the page has finished loading, so this off-screen photo never slows down slide 1. {%- endcomment -%}
+    <img class="hero-xmas__bg" data-src="{{ s2_bg }}" data-srcset="{{ s2_bg_set }}" sizes="(min-width: 750px) 72vw, 100vw" alt="" width="1280" height="853" decoding="async">
+    <noscript><img class="hero-xmas__bg" src="{{ s2_bg }}" alt="" width="1280" height="853"></noscript>
+    <div class="container hero-xmas__inner">
+      <div class="hero-xmas__copy">
+        <p class="hero-xmas__brand">
+          {%- if settings.logo != blank -%}
+            {{ settings.logo | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '56px', width: 56, loading: 'lazy', alt: '', class: 'hero-xmas__logo' }}
+          {%- else -%}
+            <img class="hero-xmas__logo" data-src="{{ 'gbg-logo-sm.png' | asset_url }}" alt="" width="160" height="150">
+          {%- endif -%}
+          <span>{{ section.settings.slide2_brand | escape }}</span>
+        </p>
+        <h2 class="hero-xmas__heading" id="HeroXmas-{{ section.id }}">{{ section.settings.slide2_heading | escape }} <em>{{ section.settings.slide2_heading_accent | escape }}</em></h2>
+        {%- if section.settings.slide2_dates != blank -%}<p class="hero-xmas__dates">{{ section.settings.slide2_dates | escape }}</p>{%- endif -%}
+        {%- if section.settings.slide2_tagline != blank -%}<p class="hero-xmas__tagline">{{ section.settings.slide2_tagline | escape }}</p>{%- endif -%}
+        {%- if s2_cta != blank -%}
+          <div class="hero__actions"><a href="{{ shop_url }}" class="button button--yellow button--large">{{ s2_cta | escape }}</a></div>
+        {%- endif -%}
+        <ul class="hero-xmas__pills" role="list">
+          {%- if section.settings.slide2_pill != blank -%}<li class="hero-xmas__pill">{% render 'icon', name: 'store' %} {{ section.settings.slide2_pill | escape }}</li>{%- endif -%}
+          {%- if section.settings.slide2_web != blank -%}<li class="hero-xmas__pill hero-xmas__pill--web">{{ section.settings.slide2_web | escape }}</li>{%- endif -%}
+        </ul>
+      </div>
+      {%- if section.settings.slide2_badge_big != blank -%}
+        <p class="hero-xmas__badge" aria-label="{{ section.settings.slide2_badge_top | escape }} {{ section.settings.slide2_badge_big | escape }} {{ section.settings.slide2_badge_bottom | escape }}">
+          <span aria-hidden="true">{{ section.settings.slide2_badge_top | escape }}</span>
+          <strong aria-hidden="true">{{ section.settings.slide2_badge_big | escape }}</strong>
+          <span aria-hidden="true">{{ section.settings.slide2_badge_bottom | escape }}</span>
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{%- comment -%} ---------- Slide 3: a flyer image the owner uploads ---------- {%- endcomment -%}
+{%- if s3_on or s3_placeholder -%}
+<div class="hero-slider__slide" role="group" aria-roledescription="slide" aria-label="{{ slide_total }} of {{ slide_total }}" data-slide>
+  {%- if s3_on -%}
+    {%- assign s3_alt = section.settings.slide3_image.alt | default: section.settings.slide3_alt | default: 'Latest offer at GBG Bargain Shop' -%}
+    {%- capture s3_picture -%}
+      <img class="hero-flyer__bg" src="{{ section.settings.slide3_image | image_url: width: 400 }}" alt="" width="400" height="225" loading="lazy" decoding="async">
+      <picture>
+        {%- if section.settings.slide3_image_mobile != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ section.settings.slide3_image_mobile | image_url: width: 480 }} 480w, {{ section.settings.slide3_image_mobile | image_url: width: 750 }} 750w" sizes="100vw">
+        {%- endif -%}
+        <img class="hero-flyer__img" src="{{ section.settings.slide3_image | image_url: width: 1600 }}"
+          srcset="{{ section.settings.slide3_image | image_url: width: 800 }} 800w, {{ section.settings.slide3_image | image_url: width: 1200 }} 1200w, {{ section.settings.slide3_image | image_url: width: 1600 }} 1600w, {{ section.settings.slide3_image | image_url: width: 2400 }} 2400w"
+          sizes="100vw" alt="{{ s3_alt | escape }}" width="1600" height="900" loading="lazy" decoding="async">
+      </picture>
+    {%- endcapture -%}
+    <div class="hero-flyer">
+      {%- if section.settings.slide3_link != blank -%}
+        <a href="{{ section.settings.slide3_link }}" class="hero-flyer__link">{{ s3_picture }}</a>
+      {%- else -%}
+        {{ s3_picture }}
+      {%- endif -%}
+    </div>
+  {%- else -%}
+    <div class="hero-flyer hero-flyer--empty">
+      <p class="placeholder-note">Slide 3 is empty and hidden on the live site. Click Hero in the left list, scroll to "Slide 3" and upload your flyer.</p>
+    </div>
+  {%- endif -%}
+</div>
+{%- endif -%}
+</div>
+
+<div class="hero-slider__controls" data-slider-controls>
+  <button type="button" class="hero-slider__arrow hero-slider__arrow--prev" data-slider-prev aria-label="Previous slide">{% render 'icon', name: 'arrow' %}</button>
+  <div class="hero-slider__dots">
+    {%- for i in (1..slide_total) -%}
+      <button type="button" class="hero-slider__dot" data-slider-dot="{{ forloop.index0 }}" aria-label="Go to slide {{ i }} of {{ slide_total }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+    {%- endfor -%}
+  </div>
+  <button type="button" class="hero-slider__arrow hero-slider__arrow--next" data-slider-next aria-label="Next slide">{% render 'icon', name: 'arrow' %}</button>
+  <button type="button" class="hero-slider__pause" data-slider-pause aria-pressed="false" aria-label="Pause slideshow">
+    <svg class="hero-slider__pause-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+    <svg class="hero-slider__play-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+  </button>
+</div>
+</hero-slider>
 
 {% schema %}
 {
@@ -166,7 +317,36 @@
     { "type": "header", "content": "Photos" },
     { "type": "paragraph", "content": "To add your own photo: click a \"Product photo\" block in the list on the left, then \"Select image\". Empty slots fill themselves with real products (with their real price) when the option below is on." },
     { "type": "checkbox", "id": "auto_fill", "label": "Fill empty photo slots with products from the shop", "default": true },
-    { "type": "collection", "id": "fill_collection", "label": "Take those products from", "info": "Leave empty to use all products (newest first if the shop's default order is newest)." }
+    { "type": "collection", "id": "fill_collection", "label": "Take those products from", "info": "Leave empty to use all products (newest first if the shop's default order is newest)." },
+
+    { "type": "header", "content": "Slideshow" },
+    { "type": "paragraph", "content": "The home page banner slides between up to 3 slides: 1) this banner, 2) the Christmas Clearout, 3) your own flyer (below)." },
+    { "type": "checkbox", "id": "slider_autoplay", "label": "Slide automatically", "default": true, "info": "Visitors can always pause it. It stays still for people who have asked their device to reduce motion." },
+    { "type": "range", "id": "slider_seconds", "label": "Seconds per slide", "min": 3, "max": 12, "step": 1, "default": 6 },
+
+    { "type": "header", "content": "Slide 2 – Big Christmas Clearout" },
+    { "type": "checkbox", "id": "slide2_enabled", "label": "Show this slide", "default": true },
+    { "type": "text", "id": "slide2_end_date", "label": "Hide the slide after", "default": "2026-12-19", "info": "Last day it shows, as 2026-12-19 or 19/12/2026. It disappears by itself the next day. Leave empty to keep it." },
+    { "type": "text", "id": "slide2_brand", "label": "Name next to the logo", "default": "GBG Bargain Shop" },
+    { "type": "text", "id": "slide2_heading", "label": "Heading (white)", "default": "The Big Christmas" },
+    { "type": "text", "id": "slide2_heading_accent", "label": "Heading (yellow)", "default": "Clearout" },
+    { "type": "text", "id": "slide2_badge_top", "label": "Badge – top word", "default": "Up to" },
+    { "type": "text", "id": "slide2_badge_big", "label": "Badge – big number", "default": "70%", "info": "Leave empty to hide the badge." },
+    { "type": "text", "id": "slide2_badge_bottom", "label": "Badge – bottom word", "default": "Off" },
+    { "type": "text", "id": "slide2_dates", "label": "Dates", "default": "11–19 December 2026" },
+    { "type": "text", "id": "slide2_tagline", "label": "Line under the dates", "default": "9 days of bigger bargains." },
+    { "type": "text", "id": "slide2_button_label", "label": "Button label", "default": "Shop the Clearout" },
+    { "type": "url", "id": "slide2_link", "label": "Button link", "info": "Leave empty to use the Clearance category (or all products until it exists)." },
+    { "type": "text", "id": "slide2_pill", "label": "Left label at the bottom", "default": "In-store & online" },
+    { "type": "text", "id": "slide2_web", "label": "Right label at the bottom", "default": "gbgbargainshop.co.uk" },
+    { "type": "image_picker", "id": "slide2_image", "label": "Background photo (optional)", "info": "Leave empty to use the gift-box photo that comes with the theme. Dark on the left works best, because the text sits there." },
+
+    { "type": "header", "content": "Slide 3 – your own flyer" },
+    { "type": "paragraph", "content": "Upload a flyer and a third slide appears. With no image, this slide is hidden on the live site." },
+    { "type": "image_picker", "id": "slide3_image", "label": "Flyer image", "info": "Wide image (16:9), for example 1920 × 1080. Keep important words away from the edges." },
+    { "type": "image_picker", "id": "slide3_image_mobile", "label": "Flyer image for phones (optional)", "info": "A taller version (for example 4:5 or square) reads better on a phone. If empty, the wide flyer is used." },
+    { "type": "url", "id": "slide3_link", "label": "Flyer link (optional)" },
+    { "type": "text", "id": "slide3_alt", "label": "Describe the flyer", "info": "Read aloud to people using a screen reader. Put the flyer's main words here.", "default": "Latest offer at GBG Bargain Shop" }
   ],
   "max_blocks": 4,
   "blocks": [

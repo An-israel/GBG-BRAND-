@@ -1,0 +1,100 @@
+{%- comment -%}
+  "Shop our collections" band (v1.4.0): a navy panel with up to five cards – photo, name and a yellow
+  "From £x" pill. Each card is a block: choose a collection, a price line and (optionally) a photo.
+  A card whose category isn't created in Shopify yet links to a search for its name, so the band is never empty.
+{%- endcomment -%}
+{%- assign cards = 0 -%}
+{%- capture card_list -%}
+  {%- for block in section.blocks -%}
+    {%- assign c = block.settings.collection -%}
+    {%- assign card_url = '' -%}
+    {%- if c != blank -%}
+      {%- assign card_url = c.url -%}
+    {%- elsif block.settings.label != blank -%}
+      {%- assign card_q = block.settings.label | url_encode -%}
+      {%- assign card_url = routes.search_url | append: '?q=' | append: card_q -%}
+    {%- endif -%}
+    {%- if card_url != blank -%}
+      {%- assign cards = cards | plus: 1 -%}
+      {%- assign card_image = block.settings.image | default: c.featured_image | default: c.products.first.featured_media.preview_image -%}
+      <li class="band-card" {{ block.shopify_attributes }}>
+        <a href="{{ card_url }}" class="band-card__link">
+          <span class="band-card__media">
+            {%- if card_image -%}
+              {{ card_image | image_url: width: 500 | image_tag:
+                widths: '200, 300, 400, 500',
+                sizes: '(min-width: 990px) 18vw, (min-width: 750px) 30vw, 45vw',
+                loading: 'lazy',
+                alt: '',
+                class: 'band-card__img'
+              }}
+            {%- elsif block.settings.icon != blank and block.settings.icon != 'none' -%}
+              <span class="band-card__fallback">{% render 'icon', name: block.settings.icon %}</span>
+            {%- else -%}
+              <span class="band-card__fallback">{% render 'icon', name: 'tag' %}</span>
+            {%- endif -%}
+          </span>
+          <span class="band-card__name">{{ block.settings.label | default: c.title | escape }}</span>
+          {%- if block.settings.price_label != blank -%}
+            <span class="band-card__price">{{ block.settings.price_label | escape }} {% render 'icon', name: 'chevron' %}</span>
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cards > 0 -%}
+<section class="collections-band" aria-labelledby="Title-{{ section.id }}">
+  <div class="container">
+    <div class="collections-band__panel">
+      <div class="collections-band__head">
+        <h2 class="collections-band__title" id="Title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <ul class="collections-band__list" role="list">{{ card_list }}</ul>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shop our collections",
+  "class": "section-collections-band",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop our collections" }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Collection card",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Name on the card", "info": "Leave empty to use the collection's own name." },
+        { "type": "text", "id": "price_label", "label": "Price line", "default": "From £5", "info": "Must be a real price in the shop. Empty hides the yellow pill." },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Until you upload one, a product photo from the collection is used." },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Picture shown until there is a photo",
+          "default": "none",
+          "options": [
+            { "value": "none", "label": "Price tag" },
+            { "value": "shirt", "label": "Clothes" },
+            { "value": "gem", "label": "Jewellery" },
+            { "value": "bag", "label": "Bag" },
+            { "value": "perfume", "label": "Perfume" },
+            { "value": "gift", "label": "Gift" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop our collections",
+      "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }, { "type": "card" }, { "type": "card" }]
+    }
+  ]
+}
+{% endschema %}

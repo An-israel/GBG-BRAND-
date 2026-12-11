@@ -1,6 +1,6 @@
 {%- comment -%}
   Visit us block: address, directions, hours, collection details, store photo
-  and a click-to-load map (no third-party map loads until the visitor asks).
+  and the Google map (shown straight away; v1.4.0 – it used to wait for a "Show map" button).
 {%- endcomment -%}
 {%- assign map_q = settings.map_embed_query | url_encode -%}
 <section class="section visit" id="visit" aria-labelledby="Title-{{ section.id }}">
@@ -55,12 +55,11 @@
 
       {%- if section.settings.show_map -%}
         <div class="map" data-map>
-          <div class="map__consent">
-            <p>The map is provided by Google. Loading it shares data with Google.</p>
-            <button type="button" class="button button--small button--secondary" data-load-map
-              data-src="https://www.google.com/maps?q={{ map_q }}&output=embed">Show map</button>
-          </div>
+          {%- comment -%} The map loads by itself as the visitor scrolls to it (theme.js), so its ~400 KB of Google scripts never slow down the top of the page. {%- endcomment -%}
+          <iframe data-src="https://www.google.com/maps?q={{ map_q }}&amp;output=embed" title="Map showing GBG Bargain Shop, {{ settings.address_line_1 | escape }}, {{ settings.address_city | escape }}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <noscript><iframe src="https://www.google.com/maps?q={{ map_q }}&amp;output=embed" title="Map showing GBG Bargain Shop" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></noscript>
         </div>
+        <p class="map__link"><a href="{% render 'directions-url' %}" target="_blank" rel="noopener" data-track="directions_click">Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a></p>
       {%- endif -%}
     </div>
   </div>
@@ -90,7 +89,7 @@
       "default": "Order online, choose Pickup at checkout and collect free from Unit M10. We'll email you when it's ready."
     },
     { "type": "page", "id": "collection_page", "label": "Click & Collect page" },
-    { "type": "checkbox", "id": "show_map", "label": "Show click-to-load map", "default": true },
+    { "type": "checkbox", "id": "show_map", "label": "Show the map", "default": true },
     { "type": "checkbox", "id": "structured_data", "label": "Output store data for search engines", "default": false, "info": "Already included on the home page. Turn on for the Visit Our Shop page." }
   ],
   "presets": [{ "name": "Visit us" }]

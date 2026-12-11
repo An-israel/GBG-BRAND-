@@ -52,7 +52,8 @@
       "visit",
       "clearance",
       "newsletter",
-      "promos"
+      "promos",
+      "collections-band"
     ],
     "templates/list-collections.json": [
       "main"
