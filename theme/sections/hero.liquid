@@ -204,14 +204,18 @@
   {%- liquid
     if section.settings.slide2_image != blank
       assign s2_bg = section.settings.slide2_image | image_url: width: 1600
+      assign s2_bg_set = section.settings.slide2_image | image_url: width: 800 | append: ' 800w, ' | append: s2_bg | append: ' 1600w'
     else
       assign s2_bg = 'christmas-gifts.jpg' | asset_url
+      assign s2_bg_set = 'christmas-gifts-800.jpg' | asset_url | append: ' 800w, ' | append: s2_bg | append: ' 1280w'
     endif
     assign s2_cta = section.settings.slide2_button_label
   -%}
 <div class="hero-slider__slide" role="group" aria-roledescription="slide" aria-label="2 of {{ slide_total }}" data-slide>
   <div class="hero-xmas hero--stripe">
-    <img class="hero-xmas__bg" src="{{ s2_bg }}" alt="" width="1280" height="853" loading="lazy" decoding="async">
+    {%- comment -%} Loaded by theme.js after the page has finished loading, so this off-screen photo never slows down slide 1. {%- endcomment -%}
+    <img class="hero-xmas__bg" data-src="{{ s2_bg }}" data-srcset="{{ s2_bg_set }}" sizes="(min-width: 750px) 72vw, 100vw" alt="" width="1280" height="853" decoding="async">
+    <noscript><img class="hero-xmas__bg" src="{{ s2_bg }}" alt="" width="1280" height="853"></noscript>
     <div class="container hero-xmas__inner">
       <div class="hero-xmas__copy">
         <p class="hero-xmas__brand">

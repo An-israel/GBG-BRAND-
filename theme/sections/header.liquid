@@ -38,7 +38,7 @@
           }}
         {%- else -%}
           {%- comment -%} No logo uploaded in Theme settings: use the GBG badge that ships with the theme. {%- endcomment -%}
-          <img src="{{ 'gbg-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="400" height="374" class="header__logo-img header__logo-img--badge" loading="eager">
+          <img src="{{ 'gbg-logo-sm.png' | asset_url }}" alt="{{ shop.name | escape }}" width="160" height="150" class="header__logo-img header__logo-img--badge" loading="eager">
         {%- endif -%}
       </a>
     </div>

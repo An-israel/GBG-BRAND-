@@ -465,6 +465,15 @@
       const pauseBtn = $('[data-slider-pause]', this);
       if (!track || slides.length < 2) { this.classList.add('is-single'); return; }
       this.classList.add('is-ready');
+      // Photos of the other slides wait until the page has finished loading (keeps slide 1 fast).
+      const loadPhotos = () => $$('img[data-src]', this).forEach((img) => {
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      });
+      const afterLoad = () => ('requestIdleCallback' in window ? requestIdleCallback(loadPhotos, { timeout: 3000 }) : setTimeout(loadPhotos, 1500));
+      if (this.hasAttribute('data-design') || document.readyState === 'complete') afterLoad();
+      else window.addEventListener('load', afterLoad, { once: true, signal });
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       const seconds = Number(this.dataset.autoplay) || 0;
       const design = this.hasAttribute('data-design');
