@@ -6,7 +6,7 @@
         {%- if settings.logo != blank -%}
           {{ settings.logo | image_url: width: 400 | image_tag: widths: '160, 240, 400', sizes: '120px', width: 120, loading: 'lazy', alt: shop.name, class: 'footer__logo-img' }}
         {%- else -%}
-          <img src="{{ 'gbg-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="400" height="374" class="footer__logo-img" loading="lazy">
+          <img src="{{ 'gbg-logo-sm.png' | asset_url }}" alt="{{ shop.name | escape }}" width="160" height="150" class="footer__logo-img" loading="lazy">
         {%- endif -%}
       </p>
       {%- if section.settings.tagline != blank -%}<p class="footer__tagline">{{ section.settings.tagline | escape }}</p>{%- endif -%}

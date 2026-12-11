@@ -222,7 +222,7 @@
           {%- if settings.logo != blank -%}
             {{ settings.logo | image_url: width: 240 | image_tag: widths: '120, 240', sizes: '56px', width: 56, loading: 'lazy', alt: '', class: 'hero-xmas__logo' }}
           {%- else -%}
-            <img class="hero-xmas__logo" src="{{ 'gbg-logo.png' | asset_url }}" alt="" width="400" height="374" loading="lazy">
+            <img class="hero-xmas__logo" data-src="{{ 'gbg-logo-sm.png' | asset_url }}" alt="" width="160" height="150">
           {%- endif -%}
           <span>{{ section.settings.slide2_brand | escape }}</span>
         </p>

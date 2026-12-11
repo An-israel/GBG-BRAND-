@@ -102,6 +102,8 @@ test('product page has price, condition, structured data and honest stock', asyn
 test('the map shows straight away on the Visit page, with an Open in Google Maps link', async ({ page }) => {
   await page.goto(url('/pages/visit-our-shop', '/visit'));
   const frame = page.locator('[data-map] iframe');
+  // it loads by itself as the visitor reaches it – no button to press
+  await frame.scrollIntoViewIfNeeded();
   await expect(frame).toHaveAttribute('src', /google\.com\/maps\?q=.*Prescot/);
   await expect(frame).toHaveAttribute('title', /Map showing GBG Bargain Shop/);
   await expect(page.getByRole('link', { name: /Open in Google Maps/ })).toHaveAttribute('href', /google\.com\/maps/);

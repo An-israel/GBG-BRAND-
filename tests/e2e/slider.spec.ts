@@ -75,3 +75,13 @@ test('fresh store: header categories not created yet still show, as searches', a
   expect(items.map((t) => t.trim())).toEqual(['Fashion Clearance', 'Jewellery', 'Bags & Accessories', 'Perfumes', 'Christmas Gifts', 'Visit Us']);
   await expect(page.locator('.header__nav .nav__link', { hasText: 'Perfumes' })).toHaveAttribute('href', '/search?q=Perfumes');
 });
+
+test('speed: the top of the home page loads no Google Maps and no Christmas photo until later', async ({ page }) => {
+  const google: string[] = [];
+  page.on('request', (r) => { if (/google\.com\/maps/.test(r.url())) google.push(r.url()); });
+  await page.goto('/index', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('[data-map] iframe')).not.toHaveAttribute('src', /.+/);
+  expect(google).toHaveLength(0);
+  // once the page has finished loading the Christmas slide's photo is fetched (so the slide is ready)
+  await expect(page.locator('.hero-xmas__bg')).toHaveAttribute('src', /christmas-gifts/, { timeout: 8000 });
+});

@@ -594,6 +594,20 @@
   });
 
   /* ---------------------------------------------------------------------
+   * Map: loads by itself when the visitor scrolls near it (no button to press)
+   * ------------------------------------------------------------------- */
+  const loadMap = (frame) => { if (frame.dataset.src) { frame.src = frame.dataset.src; frame.removeAttribute('data-src'); } };
+  const mapFrames = $$('[data-map] iframe[data-src]');
+  if (mapFrames.length) {
+    if ('IntersectionObserver' in window) {
+      const mapWatcher = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { loadMap(en.target); mapWatcher.unobserve(en.target); }
+      }), { rootMargin: '300px 0px' });
+      mapFrames.forEach((f) => mapWatcher.observe(f));
+    } else mapFrames.forEach(loadMap);
+  }
+
+  /* ---------------------------------------------------------------------
    * Product cards: tap (touch screens) or swipe to see the second photo
    * ------------------------------------------------------------------- */
   document.addEventListener('click', (e) => {
