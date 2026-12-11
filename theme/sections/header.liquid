@@ -37,10 +37,8 @@
             class: 'header__logo-img'
           }}
         {%- else -%}
-          <span class="logo-text logo-text--stacked">
-            <span class="logo-text__name"><span class="logo-text__gbg">GBG</span> <span class="logo-text__bargain">Bargain Shop</span></span>
-            {%- if section.settings.show_tagline -%}<span class="logo-text__tagline">{{ section.settings.tagline | escape }}</span>{%- endif -%}
-          </span>
+          {%- comment -%} No logo uploaded in Theme settings: use the GBG badge that ships with the theme. {%- endcomment -%}
+          <img src="{{ 'gbg-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="400" height="374" class="header__logo-img header__logo-img--badge" loading="eager">
         {%- endif -%}
       </a>
     </div>
@@ -80,7 +78,38 @@
   </div>
 
   {%- comment -%} ---------- Computer: top menu ---------- {%- endcomment -%}
+  {%- liquid
+    # Flat mode (the built-in menu): the main categories sit side by side – no drop-down.
+    assign flat_menu = false
+    for row in nav_rows
+      assign f = row | split: '~~'
+      if f[0] == '2' and f[4] == 'top'
+        assign flat_menu = true
+        break
+      endif
+    endfor
+  -%}
   <nav class="header__nav" aria-label="Main">
+    {%- if flat_menu -%}
+    <ul class="container nav nav--flat" role="list">
+      {%- for row in nav_rows -%}
+        {%- assign f = row | split: '~~' -%}
+        {%- assign show_item = false -%}
+        {%- if f[0] == '2' and f[4] == 'top' -%}{%- assign show_item = true -%}{%- endif -%}
+        {%- if f[0] == '1' and f[1] == 'visit' -%}{%- assign show_item = true -%}{%- endif -%}
+        {%- unless show_item -%}{%- continue -%}{%- endunless -%}
+        {%- liquid
+          assign is_active = false
+          if request.path == f[3] or request.path contains f[3] and f[3] != '/'
+            assign is_active = true
+          endif
+        -%}
+        <li class="nav__item{% if f[1] == 'visit' %} nav__item--end{% endif %}">
+          <a href="{{ f[3] }}" class="nav__link{% if is_active %} nav__link--active{% endif %}"{% if is_active %} aria-current="page"{% endif %}>{{ f[2] | escape }}</a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- else -%}
     <ul class="container nav" role="list">
       {%- for row in nav_rows -%}
         {%- assign f = row | split: '~~' -%}
@@ -153,12 +182,20 @@
         {%- endif -%}
       {%- endfor -%}
     </ul>
+    {%- endif -%}
   </nav>
 
   {%- comment -%} ---------- Phone: quick links under the search bar ---------- {%- endcomment -%}
   {%- if section.settings.show_quick_links -%}
     <nav class="quick-links" aria-label="Quick links">
       <ul class="quick-links__list" role="list">
+        {%- comment -%} The main categories first (same as the computer menu), then New Arrivals / Clearance / Visit Us, then the other categories. {%- endcomment -%}
+        {%- for row in nav_rows -%}
+          {%- assign f = row | split: '~~' -%}
+          {%- if f[0] == '2' and f[1] == 'shop' and f[4] == 'top' -%}
+            <li><a href="{{ f[3] }}" class="quick-links__chip">{{ f[2] | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
         {%- for row in nav_rows -%}
           {%- assign f = row | split: '~~' -%}
           {%- if f[0] == '1' and f[1] != 'shop' and f[1] != 'help' -%}
@@ -167,7 +204,7 @@
         {%- endfor -%}
         {%- for row in nav_rows -%}
           {%- assign f = row | split: '~~' -%}
-          {%- if f[0] == '2' and f[1] == 'shop' and f[4] == blank -%}
+          {%- if f[0] == '2' and f[1] == 'shop' and f[4] != 'all' and f[4] != 'promo' and f[4] != 'top' -%}
             <li><a href="{{ f[3] }}" class="quick-links__chip">{{ f[2] | escape }}</a></li>
           {%- endif -%}
         {%- endfor -%}
@@ -286,7 +323,7 @@
         { "value": "shopify", "label": "A Shopify menu (choose below)" }
       ],
       "default": "gbg",
-      "info": "The built-in menu is: Shop (all categories and deals) · New Arrivals · Clearance · Visit Us. Help is in the footer and phone menu. It only shows categories that have products and pages that exist, and updates itself."
+      "info": "The built-in menu is: Fashion Clearance · Jewellery · Bags & Accessories · Perfumes · Christmas Gifts · Visit Us – side by side, no drop-down. The phone menu also lists the other categories, deals and Help. It only shows pages that exist, and updates itself."
     },
     {
       "type": "link_list",

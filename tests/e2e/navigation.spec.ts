@@ -8,21 +8,26 @@ import { LIVE } from './helpers.js';
 
 test.skip(LIVE, 'offline scenarios with known sample data');
 
-test('top menu follows the launch pack: Shop, New Arrivals, Clearance, Visit Us', async ({ page, isMobile }) => {
+test('top menu: the five categories side by side, then Visit Us – no drop-down', async ({ page, isMobile }) => {
   test.skip(isMobile, 'computer menu');
   await page.goto('/index');
-  const items = await page.locator('.header__nav .nav > li > .nav__link, .header__nav .nav > li > details > summary').allInnerTexts();
-  expect(items.map((t) => t.trim())).toEqual(['Shop', 'New Arrivals', 'Clearance', 'Visit Us']);
+  const items = await page.locator('.header__nav .nav > li > .nav__link').allInnerTexts();
+  expect(items.map((t) => t.trim())).toEqual(['Fashion Clearance', 'Jewellery', 'Bags & Accessories', 'Perfumes', 'Christmas Gifts', 'Visit Us']);
+  await expect(page.locator('.header__nav details')).toHaveCount(0);
+  await expect(page.locator('.header__nav .nav__link', { hasText: 'Jewellery' })).toHaveAttribute('href', '/collections/jewellery-watches');
+  await expect(page.locator('.header__nav .nav__link', { hasText: 'Perfumes' })).toHaveAttribute('href', '/collections/perfumes');
 });
 
-test('Shop opens a mega menu with categories and an All products button', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'computer menu');
+test('phone menu still lists every category, the five main ones first', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phones only');
   await page.goto('/index');
-  await page.locator('.nav__details summary', { hasText: 'Shop' }).click();
-  await expect(page.locator('.mega__heading', { hasText: /^Bags & Accessories$/ })).toBeVisible();
-  await expect(page.locator('.mega__heading', { hasText: 'Bargains / Clearance' })).toBeVisible();
-  await expect(page.locator('.mega__link', { hasText: 'Handbags' })).toBeVisible();
-  await expect(page.locator('.mega__all')).toHaveAttribute('href', '/collections/all');
+  const chips = (await page.locator('.quick-links__chip').allInnerTexts()).map((t) => t.trim());
+  expect(chips.slice(0, 5)).toEqual(['Fashion Clearance', 'Jewellery', 'Bags & Accessories', 'Perfumes', 'Christmas Gifts']);
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const links = (await page.locator('#MenuSheet .sheet__list > li > a, #MenuSheet .sheet__list > li > details > summary').allInnerTexts()).map((t) => t.trim());
+  expect(links.slice(0, 5)).toEqual(['Fashion Clearance', 'Jewellery', 'Bags & Accessories', 'Perfumes', 'Christmas Gifts']);
+  expect(links).toContain('Shoes');
+  expect(links).toContain('Home & Kitchen');
 });
 
 test('fresh store: never shows the old DBS menu, empty collections or missing pages', async ({ page }) => {
@@ -53,7 +58,7 @@ test('fresh store: hero, category tiles and Today\'s finds fill themselves with 
 test('phone: quick links and the menu buttons', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'phones only');
   await page.goto('/index');
-  await expect(page.locator('.quick-links__chip', { hasText: 'Clearance' })).toBeVisible();
+  await expect(page.locator('.quick-links__chip', { hasText: /^Clearance$/ })).toBeVisible();
   await page.getByRole('button', { name: 'Open menu' }).click();
   const sheet = page.locator('#MenuSheet');
   await expect(sheet.locator('.sheet__highlight', { hasText: 'Clearance' })).toBeVisible();
@@ -98,23 +103,24 @@ test('home page: bold banner, promo tiles and the launch-pack categories', async
   await page.goto('/index');
   await expect(page.locator('.promo-tile__heading')).toHaveText(['Under £5', 'Clearance', 'New Arrivals']);
   const cats = (await page.locator('.category-tile__label').allInnerTexts()).map((t) => t.trim());
-  expect(cats).toEqual(['Bags', 'Shoes', 'Jewellery', 'Fashion', 'Home & Kitchen', 'Electronics']);
+  expect(cats).toEqual(['Fashion Clearance', 'Jewellery', 'Bags & Accessories', 'Perfumes', 'Christmas Gifts']);
+  await expect(page.locator('.category-tile__price')).toHaveText(['From £3', 'From £1', 'From £5', 'From £5', 'Under £25']);
 });
 
 test('categories come first: the launch-pack site map shows before any product is uploaded', async ({ page }) => {
   await page.goto('/categories-first-index');
   // every main category is a home page tile, marked "Coming soon"
-  await expect(page.locator('.category-tile__label')).toHaveText(['Bags', 'Shoes', 'Jewellery', 'Fashion', 'Home & Kitchen', 'Electronics']);
-  await expect(page.locator('.category-tile__soon')).toHaveCount(6);
+  await expect(page.locator('.category-tile__label')).toHaveText(['Fashion Clearance', 'Jewellery', 'Bags & Accessories', 'Perfumes', 'Christmas Gifts']);
+  await expect(page.locator('.category-tile__soon')).toHaveCount(5);
   // and the whole site map is in the menu
   const nav = await page.locator('#MenuSheet a, #MenuSheet summary').allInnerTexts();
   const text = nav.map((t) => t.trim()).join('|');
-  for (const name of ['Bags & Accessories', 'Shoes', 'Jewellery & Watches', 'Fashion', 'Home & Kitchen', 'Electronics & Gadgets', 'Beauty & Personal Care', 'Bargains / Clearance',
+  for (const name of ['Bags & Accessories', 'Shoes', 'Jewellery', 'Fashion Clearance', 'Perfumes', 'Christmas Gifts', 'Home & Kitchen', 'Electronics & Gadgets', 'Beauty & Personal Care', 'Bargains / Clearance',
     'Handbags', 'Backpacks', 'Purses', 'Travel', 'Earrings', 'Necklaces', 'Bracelets', 'Watches', 'Cookware', 'Storage', 'Household Essentials', 'Speakers', 'Small Electronics', 'Under £5', 'Clearance', 'Last Chance']) {
     expect(text, name).toContain(name);
   }
   await page.goto('/categories-first-sitemap');
-  await expect(page.locator('.sitemap__cat-link')).toHaveText(['Bags & Accessories', 'Shoes', 'Jewellery & Watches', 'Fashion', 'Home & Kitchen', 'Electronics & Gadgets', 'Beauty & Personal Care', 'Bargains / Clearance', 'All products']);
+  await expect(page.locator('.sitemap__cat-link')).toHaveText(['Fashion Clearance', 'Jewellery', 'Bags & Accessories', 'Perfumes', 'Christmas Gifts', 'Shoes', 'Home & Kitchen', 'Electronics & Gadgets', 'Beauty & Personal Care', 'Bargains / Clearance', 'All products']);
 });
 
 test('an empty category says new stock is coming soon and lists its sub-categories', async ({ page }) => {

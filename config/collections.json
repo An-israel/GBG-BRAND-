@@ -272,6 +272,26 @@
       "tileLabel": "Beauty"
     },
     {
+      "handle": "perfumes",
+      "title": "Perfumes",
+      "group": "category",
+      "type": "manual",
+      "tag": "perfumes",
+      "description": "Fragrances and gift sets at bargain prices. [FOR APPROVAL]",
+      "seoDescription": "Bargain perfumes and fragrance gift sets from GBG Bargain Shop, Liverpool.",
+      "tileLabel": "Perfumes"
+    },
+    {
+      "handle": "christmas-gifts",
+      "title": "Christmas Gifts",
+      "group": "category",
+      "type": "manual",
+      "tag": "christmas-gifts",
+      "description": "Gift ideas for everyone on your list, at bargain prices. [FOR APPROVAL]",
+      "seoDescription": "Bargain Christmas gifts and gift ideas from GBG Bargain Shop, Liverpool.",
+      "tileLabel": "Christmas Gifts"
+    },
+    {
       "handle": "under-5",
       "title": "Under £5",
       "group": "bargains",
@@ -351,7 +371,9 @@
     "speakers",
     "small-electronics",
     "tech-accessories",
-    "beauty"
+    "beauty",
+    "perfumes",
+    "christmas-gifts"
   ],
   "electricalTags": [
     "electronics",

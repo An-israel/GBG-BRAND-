@@ -7,7 +7,7 @@ const handles = new Set(s.collections.map((c) => c.handle));
 describe('launch pack category structure (config/collections.json)', () => {
   it('has every sitemap category and sub-category', () => {
     const titles = (parent?: string) => s.collections.filter((c) => c.group === 'category' && c.parent === parent).map((c) => c.title);
-    expect(titles(undefined)).toEqual(['Bags & Accessories', 'Shoes', 'Jewellery & Watches', 'Fashion', 'Home & Kitchen', 'Electronics & Gadgets', 'Beauty & Personal Care']);
+    expect(titles(undefined)).toEqual(['Bags & Accessories', 'Shoes', 'Jewellery & Watches', 'Fashion', 'Home & Kitchen', 'Electronics & Gadgets', 'Beauty & Personal Care', 'Perfumes', 'Christmas Gifts']);
     expect(titles('bags-accessories')).toEqual(['Handbags', 'Backpacks', 'Purses', 'Travel']);
     expect(titles('shoes')).toEqual(['Women', 'Men', 'Kids']);
     expect(titles('jewellery-watches')).toEqual(['Earrings', 'Necklaces', 'Bracelets', 'Watches']);

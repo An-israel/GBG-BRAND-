@@ -43,7 +43,70 @@
         "button_2_label": "Visit Our Liverpool Store",
         "button_2_link": "",
         "show_stripe": true,
-        "auto_fill": true
+        "auto_fill": true,
+        "slider_autoplay": true,
+        "slider_seconds": 6,
+        "slide2_enabled": true
+      }
+    },
+    "collections-band": {
+      "type": "collections-band",
+      "blocks": {
+        "card-fashion": {
+          "type": "card",
+          "settings": {
+            "collection": "fashion",
+            "label": "Fashion Clearance",
+            "price_label": "From £3",
+            "icon": "shirt"
+          }
+        },
+        "card-jewellery-watches": {
+          "type": "card",
+          "settings": {
+            "collection": "jewellery-watches",
+            "label": "Jewellery",
+            "price_label": "From £1",
+            "icon": "gem"
+          }
+        },
+        "card-bags-accessories": {
+          "type": "card",
+          "settings": {
+            "collection": "bags-accessories",
+            "label": "Bags & Accessories",
+            "price_label": "From £5",
+            "icon": "bag"
+          }
+        },
+        "card-perfumes": {
+          "type": "card",
+          "settings": {
+            "collection": "perfumes",
+            "label": "Perfumes",
+            "price_label": "From £5",
+            "icon": "perfume"
+          }
+        },
+        "card-christmas-gifts": {
+          "type": "card",
+          "settings": {
+            "collection": "christmas-gifts",
+            "label": "Christmas Gifts",
+            "price_label": "Under £25",
+            "icon": "gift"
+          }
+        }
+      },
+      "block_order": [
+        "card-fashion",
+        "card-jewellery-watches",
+        "card-bags-accessories",
+        "card-perfumes",
+        "card-christmas-gifts"
+      ],
+      "settings": {
+        "heading": "Shop our collections"
       }
     },
     "value-strip": {
@@ -57,56 +120,58 @@
     "categories": {
       "type": "category-grid",
       "blocks": {
-        "cat-bags-accessories": {
+        "cat-fashion": {
           "type": "category",
           "settings": {
-            "collection": "bags-accessories",
-            "label": "Bags"
-          }
-        },
-        "cat-shoes": {
-          "type": "category",
-          "settings": {
-            "collection": "shoes",
-            "label": "Shoes"
+            "collection": "fashion",
+            "label": "Fashion Clearance",
+            "price_label": "From £3",
+            "icon": "shirt"
           }
         },
         "cat-jewellery-watches": {
           "type": "category",
           "settings": {
             "collection": "jewellery-watches",
-            "label": "Jewellery"
+            "label": "Jewellery",
+            "price_label": "From £1",
+            "icon": "gem"
           }
         },
-        "cat-fashion": {
+        "cat-bags-accessories": {
           "type": "category",
           "settings": {
-            "collection": "fashion",
-            "label": "Fashion"
+            "collection": "bags-accessories",
+            "label": "Bags & Accessories",
+            "price_label": "From £5",
+            "icon": "bag"
           }
         },
-        "cat-home-kitchen": {
+        "cat-perfumes": {
           "type": "category",
           "settings": {
-            "collection": "home-kitchen",
-            "label": "Home & Kitchen"
+            "collection": "perfumes",
+            "label": "Perfumes",
+            "price_label": "From £5",
+            "icon": "perfume"
           }
         },
-        "cat-electronics-gadgets": {
+        "cat-christmas-gifts": {
           "type": "category",
           "settings": {
-            "collection": "electronics-gadgets",
-            "label": "Electronics"
+            "collection": "christmas-gifts",
+            "label": "Christmas Gifts",
+            "price_label": "Under £25",
+            "icon": "gift"
           }
         }
       },
       "block_order": [
-        "cat-bags-accessories",
-        "cat-shoes",
-        "cat-jewellery-watches",
         "cat-fashion",
-        "cat-home-kitchen",
-        "cat-electronics-gadgets"
+        "cat-jewellery-watches",
+        "cat-bags-accessories",
+        "cat-perfumes",
+        "cat-christmas-gifts"
       ],
       "settings": {
         "heading": "Shop by category",
@@ -225,6 +290,7 @@
   },
   "order": [
     "hero",
+    "collections-band",
     "value-strip",
     "promos",
     "categories",

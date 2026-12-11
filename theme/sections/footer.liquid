@@ -3,7 +3,11 @@
   <div class="container footer__grid">
     <div class="footer__brand">
       <p class="footer__logo">
-        <span class="logo-text logo-text--stacked"><span class="logo-text__name"><span class="logo-text__gbg">GBG</span> <span class="logo-text__bargain">Bargain Shop</span></span><span class="logo-text__tagline">Big bargains. Small prices.</span></span>
+        {%- if settings.logo != blank -%}
+          {{ settings.logo | image_url: width: 400 | image_tag: widths: '160, 240, 400', sizes: '120px', width: 120, loading: 'lazy', alt: shop.name, class: 'footer__logo-img' }}
+        {%- else -%}
+          <img src="{{ 'gbg-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="400" height="374" class="footer__logo-img" loading="lazy">
+        {%- endif -%}
       </p>
       {%- if section.settings.tagline != blank -%}<p class="footer__tagline">{{ section.settings.tagline | escape }}</p>{%- endif -%}
       {%- render 'address' -%}

@@ -866,3 +866,142 @@ dialog::backdrop { background: rgb(11 31 58 / 0.55); backdrop-filter: blur(2px);
 .coming-soon__subs-heading { font-size: 1.125rem; margin: 0; }
 .category-tile__link { position: relative; }
 .category-tile__soon { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 3px 10px; border-radius: var(--radius-pill); background: var(--yellow, #ffd400); color: var(--navy); font-size: 0.75rem; font-weight: 700; }
+
+/* =====================================================================
+   v1.4.0 – hero slider, Christmas Clearout slide, flat header menu,
+   category prices, "Shop our collections" band, map, logo badge
+   ===================================================================== */
+
+/* ---------- Header logo badge (the supplied GBG logo) ---------- */
+.header__logo-img--badge { width: 56px; height: auto; }
+@media (min-width: 990px) { .header__logo-img--badge { width: 68px; } }
+.footer__logo-img { width: 120px; height: auto; }
+
+/* ---------- Flat top menu: categories side by side, no drop-down ---------- */
+.nav--flat { gap: 2px; }
+.nav--flat .nav__link { padding: 0 16px; font-weight: 600; font-size: 0.9375rem; white-space: nowrap; }
+.nav__item--end { margin-left: auto; }
+@media (min-width: 990px) and (max-width: 1199px) { .nav--flat .nav__link { padding: 0 11px; font-size: 0.875rem; } }
+
+/* ---------- Hero slider ---------- */
+.hero-slider { display: block; position: relative; background: var(--navy); }
+.hero-slider__track {
+  display: flex; align-items: stretch; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.hero-slider__track::-webkit-scrollbar { display: none; }
+.hero-slider__track:focus { outline: none; }
+.hero-slider__slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; }
+.hero-slider__slide > * { flex: 1 1 auto; }
+.hero-slider__controls { display: none; }
+.hero-slider.is-ready .hero-slider__controls { display: block; }
+.hero-slider__dots { position: absolute; left: 50%; bottom: 18px; z-index: 5; transform: translateX(-50%); display: flex; gap: 2px; padding: 2px 6px; border-radius: var(--radius-pill); background: rgb(11 31 58 / 0.55); }
+.hero-slider__dot { position: relative; width: 28px; height: 28px; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 50%; }
+.hero-slider__dot::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: rgb(255 255 255 / 0.55); transition: transform 0.2s var(--ease), background 0.2s; }
+.hero-slider__dot:hover::before { background: var(--white); }
+.hero-slider__dot[aria-current='true']::before { background: var(--yellow); transform: scale(1.35); }
+.hero-slider__arrow, .hero-slider__pause {
+  position: absolute; z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: rgb(11 31 58 / 0.62); color: var(--white); cursor: pointer; transition: background 0.15s;
+}
+.hero-slider__arrow:hover, .hero-slider__pause:hover { background: var(--navy); }
+.hero-slider__arrow .icon { width: 22px; height: 22px; }
+.hero-slider__arrow--prev { left: 14px; top: 50%; margin-top: -22px; }
+.hero-slider__arrow--prev .icon { transform: rotate(180deg); }
+.hero-slider__arrow--next { right: 14px; top: 50%; margin-top: -22px; }
+.hero-slider__pause { right: 14px; bottom: 14px; width: 36px; height: 36px; }
+.hero-slider__pause[hidden] { display: none; }
+.hero-slider__play-icon { display: none; }
+.hero-slider__pause[aria-pressed='true'] .hero-slider__play-icon { display: block; }
+.hero-slider__pause[aria-pressed='true'] .hero-slider__pause-icon { display: none; }
+.hero-slider :focus-visible { outline-color: var(--yellow); box-shadow: 0 0 0 5px var(--navy); }
+@media (max-width: 749px) { .hero-slider__arrow { display: none; } .hero-slider__dots { bottom: 14px; } }
+.hero-slider.is-single .hero-slider__controls { display: none; }
+@media (prefers-reduced-motion: reduce) { .hero-slider__track { scroll-behavior: auto; } .hero-slider__dot::before { transition: none; } }
+
+/* ---------- Slide 2: The Big Christmas Clearout ---------- */
+.hero-xmas { position: relative; isolation: isolate; overflow: hidden; display: flex; background: #030a20; color: var(--white); min-height: 440px; }
+.hero--stripe.hero-xmas::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--stripe); z-index: 2; }
+.hero-xmas__bg { position: absolute; z-index: -1; top: 0; right: 0; height: 100%; width: 72%; object-fit: cover; object-position: right center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%); mask-image: linear-gradient(90deg, transparent 0, #000 38%); }
+.hero-xmas__inner { position: relative; display: flex; align-items: center; padding-top: 36px; padding-bottom: 60px; }
+.hero-xmas__copy { position: relative; z-index: 1; max-width: 560px; display: grid; justify-items: start; gap: 12px; }
+.hero-xmas__brand { display: flex; align-items: center; gap: 12px; margin: 0; font: 700 1rem var(--font-heading); letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+.hero-xmas__logo { width: 52px; height: auto; flex: none; }
+.hero-xmas__heading { margin: 0; color: var(--white); font-size: clamp(2.25rem, 7.2vw, 4.25rem); line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; text-shadow: 0 3px 18px rgb(0 0 0 / 0.5); }
+.hero-xmas__heading em { display: block; font-style: normal; color: var(--yellow); }
+.hero-xmas__dates { margin: 4px 0 0; display: inline-block; padding: 8px 22px; border-radius: var(--radius-pill); background: var(--yellow); color: var(--navy); font: 800 clamp(1rem, 2.4vw, 1.375rem)/1.1 var(--font-heading); text-transform: uppercase; letter-spacing: 0.01em; }
+.hero-xmas__tagline { margin: 0; font: 700 1.0625rem/1.3 var(--font-heading); text-transform: uppercase; letter-spacing: 0.02em; color: var(--white); }
+.hero-xmas .hero__actions { margin-top: 6px; }
+.hero-xmas__pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.hero-xmas__pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-small); background: var(--yellow); color: var(--navy); font: 800 0.875rem/1 var(--font-heading); text-transform: uppercase; letter-spacing: 0.02em; }
+.hero-xmas__pill .icon { width: 20px; height: 20px; }
+.hero-xmas__pill--web { background: transparent; color: var(--white); text-transform: none; font-size: 1rem; padding-left: 4px; padding-right: 0; letter-spacing: 0; }
+.hero-xmas__badge {
+  position: absolute; z-index: 2; right: 8%; top: 50%; width: clamp(132px, 17vw, 210px); aspect-ratio: 1; margin: 0; transform: translateY(-62%) rotate(-7deg);
+  display: grid; align-content: center; justify-items: center; text-align: center; background: var(--yellow); color: var(--navy);
+  clip-path: polygon(50% 0, 56% 7%, 65% 2%, 69% 11%, 79% 7%, 80% 18%, 91% 17%, 89% 28%, 99% 31%, 94% 41%, 100% 50%, 94% 59%, 99% 69%, 89% 72%, 91% 83%, 80% 82%, 79% 93%, 69% 89%, 65% 98%, 56% 93%, 50% 100%, 44% 93%, 35% 98%, 31% 89%, 21% 93%, 20% 82%, 9% 83%, 11% 72%, 1% 69%, 6% 59%, 0 50%, 6% 41%, 1% 31%, 11% 28%, 9% 17%, 20% 18%, 21% 7%, 31% 11%, 35% 2%, 44% 7%);
+  filter: drop-shadow(0 8px 20px rgb(0 0 0 / 0.45));
+}
+.hero-xmas__badge span { font: 800 clamp(0.95rem, 1.9vw, 1.4rem)/1 var(--font-heading); text-transform: uppercase; }
+.hero-xmas__badge strong { font: 800 clamp(2.5rem, 6vw, 4.5rem)/0.9 var(--font-heading); letter-spacing: -0.03em; }
+@media (min-width: 990px) { .hero-xmas { min-height: 520px; } .hero-xmas__inner { padding-top: 56px; padding-bottom: 72px; } }
+@media (max-width: 749px) {
+  .hero-xmas { min-height: 0; }
+  .hero-xmas__bg { width: 100%; height: 56%; top: auto; bottom: 0; object-position: 70% 40%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 45%); mask-image: linear-gradient(180deg, transparent 0, #000 45%); }
+  .hero-xmas__inner { align-items: flex-start; padding-top: 24px; padding-bottom: 58px; }
+  .hero-xmas__copy { gap: 10px; }
+  .hero-xmas__badge { right: 14px; top: 76px; width: 112px; transform: rotate(-7deg); }
+  .hero-xmas__brand { font-size: 0.875rem; }
+  .hero-xmas__logo { width: 44px; }
+  .hero-xmas .hero__actions .button { flex: 0 1 auto; }
+  .hero-xmas__pills { margin-top: 0; }
+}
+
+/* ---------- Slide 3: the owner's own flyer ---------- */
+.hero-flyer { position: relative; isolation: isolate; overflow: hidden; background: #030a20; display: block; min-height: 220px; }
+.hero-flyer__link { position: absolute; inset: 0; display: block; }
+.hero-flyer__bg { position: absolute; z-index: -1; inset: -8%; width: 116%; height: 116%; object-fit: cover; filter: blur(26px) brightness(0.7); }
+.hero-flyer__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.hero-flyer--empty { display: grid; place-items: center; padding: 24px; }
+.hero-flyer--empty .placeholder-note { max-width: 420px; }
+
+/* ---------- Category tiles: price line + picture until there's a photo ---------- */
+.category-tile__fallback { display: grid; place-items: center; width: 100%; aspect-ratio: 1; background: radial-gradient(circle at 30% 20%, #17365f 0, var(--navy) 70%); color: var(--yellow); }
+.category-tile__fallback .icon { width: 42%; height: 42%; stroke-width: 1.3; }
+.category-tile__price { align-self: center; justify-self: center; margin: 2px auto 0; padding: 4px 14px; border-radius: var(--radius-pill); background: var(--yellow); color: var(--navy); font: 800 0.875rem/1.3 var(--font-heading); text-transform: uppercase; letter-spacing: 0.02em; }
+.category-tile__link { display: grid; justify-items: center; align-content: start; }
+.category-tile__link .category-tile__media { width: 100%; }
+@media (max-width: 749px) { .category-tile__price { font-size: 0.75rem; padding: 3px 10px; } }
+@media (min-width: 750px) { .category-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, 1fr); } }
+
+/* ---------- Shop our collections band ---------- */
+.collections-band { background: var(--white); padding: 20px 0 8px; }
+.collections-band__panel { background: var(--navy); border: 1px solid #1B3A66; border-radius: 14px; padding: 18px 12px 14px; box-shadow: var(--shadow); }
+.collections-band__head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.collections-band__head::before, .collections-band__head::after { content: ''; flex: 1; height: 2px; background: var(--gold); border-radius: 2px; }
+.collections-band__title { margin: 0; color: var(--white); font: 800 clamp(1.125rem, 3.4vw, 1.75rem)/1 var(--font-heading); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; }
+.collections-band__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.collections-band__list > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.collections-band__list > :last-child:nth-child(odd) .band-card__media { aspect-ratio: 16 / 7; }
+@media (min-width: 750px) {
+  .collections-band { padding-top: 28px; }
+  .collections-band__panel { padding: 22px 20px 20px; }
+  .collections-band__list { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .collections-band__list > :last-child:nth-child(odd) { grid-column: auto; }
+  .collections-band__list > :last-child:nth-child(odd) .band-card__media { aspect-ratio: 4 / 3; }
+}
+.band-card__link { display: grid; grid-template-rows: auto 1fr auto; height: 100%; overflow: hidden; border: 2px solid var(--white); border-radius: 10px; background: var(--navy); text-decoration: none; transition: transform 0.18s var(--ease), box-shadow 0.18s; }
+.band-card__link:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); }
+.band-card__media { display: block; aspect-ratio: 4 / 3; background: #12294a; overflow: hidden; }
+.band-card__img { width: 100%; height: 100%; object-fit: cover; padding: 0; }
+.band-card__fallback { display: grid; place-items: center; width: 100%; height: 100%; color: var(--yellow); background: radial-gradient(circle at 30% 20%, #1c4070 0, #0e2547 75%); }
+.band-card__fallback .icon { width: 38%; height: 38%; max-width: 64px; stroke-width: 1.3; }
+.band-card__name { display: block; padding: 10px 6px 8px; text-align: center; color: var(--white); font: 800 clamp(0.875rem, 1.6vw, 1.125rem)/1.1 var(--font-heading); text-transform: uppercase; letter-spacing: 0.01em; }
+.band-card__price { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 8px 10px; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--yellow); color: var(--navy); font: 800 clamp(0.875rem, 1.5vw, 1.0625rem)/1.1 var(--font-heading); }
+.band-card__price .icon { width: 16px; height: 16px; transform: rotate(-90deg); }
+.band-card__link:focus-visible { outline-color: var(--yellow); box-shadow: 0 0 0 5px var(--navy); }
+
+/* ---------- Map (shown straight away) ---------- */
+.map__link { margin: 8px 0 0; font-size: 0.9375rem; }

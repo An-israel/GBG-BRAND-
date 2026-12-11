@@ -101,6 +101,8 @@ export const collections = {
   'small-electronics': collection('small-electronics', 'Small Electronics', byTag('small-electronics')),
   'tech-accessories': collection('tech-accessories', 'Accessories', []),
   'beauty-personal-care': collection('beauty-personal-care', 'Beauty & Personal Care', []),
+  perfumes: collection('perfumes', 'Perfumes', []),
+  'christmas-gifts': collection('christmas-gifts', 'Christmas Gifts', []),
   'under-5': collection('under-5', 'Under £5', byTag('under-5')),
   clearance: collection('clearance', 'Clearance', byTag('clearance')),
   'last-chance': collection('last-chance', 'Last Chance', byTag('last-chance')),

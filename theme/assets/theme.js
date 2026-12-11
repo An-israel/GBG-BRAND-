@@ -451,6 +451,96 @@
   customElements.define('gbg-tabs', GbgTabs);
 
   /* ---------------------------------------------------------------------
+   * Hero slider (v1.4.0): slides glide in sideways. Swipe or arrows to move, dots to jump,
+   * a pause button (always), stops on hover/focus, and stays still for "reduce motion".
+   * Built on CSS scroll-snap, so it still works by swiping/scrolling if this script fails.
+   * ------------------------------------------------------------------- */
+  class HeroSlider extends HTMLElement {
+    connectedCallback() {
+      this.ac = new AbortController();
+      const { signal } = this.ac;
+      const track = $('[data-slider-track]', this);
+      const slides = $$('[data-slide]', this);
+      const dots = $$('[data-slider-dot]', this);
+      const pauseBtn = $('[data-slider-pause]', this);
+      if (!track || slides.length < 2) { this.classList.add('is-single'); return; }
+      this.classList.add('is-ready');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const seconds = Number(this.dataset.autoplay) || 0;
+      const design = this.hasAttribute('data-design');
+      let index = 0;
+      let userPaused = !seconds || reduce.matches;
+      let hovering = false;
+      let timer = null;
+
+      const setActive = (i) => {
+        index = i;
+        slides.forEach((sl, n) => {
+          if (design) return;
+          if (n === i) sl.removeAttribute('inert'); else sl.setAttribute('inert', '');
+          sl.setAttribute('aria-hidden', n === i ? 'false' : 'true');
+        });
+        dots.forEach((d, n) => { if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      };
+      const go = (i, smooth = true) => {
+        const n = (i + slides.length) % slides.length;
+        track.scrollTo({ left: n * track.clientWidth, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+        setActive(n);
+      };
+      const stop = () => { clearInterval(timer); timer = null; };
+      this.stopTimer = stop;
+      const start = () => {
+        stop();
+        if (userPaused || hovering || document.hidden || !seconds) return;
+        timer = setInterval(() => go(index + 1), seconds * 1000);
+      };
+      const syncPause = () => {
+        if (!pauseBtn) return;
+        pauseBtn.setAttribute('aria-pressed', String(userPaused));
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+        pauseBtn.hidden = !seconds;
+      };
+
+      // Work out the slide from the scroll position (covers swiping and keyboard scrolling).
+      let raf = 0;
+      track.addEventListener('scroll', () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const n = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+          if (n !== index && n >= 0 && n < slides.length) setActive(n);
+        });
+      }, { passive: true, signal });
+      window.addEventListener('resize', () => go(index, false), { signal });
+
+      $('[data-slider-prev]', this)?.addEventListener('click', () => { go(index - 1); start(); }, { signal });
+      $('[data-slider-next]', this)?.addEventListener('click', () => { go(index + 1); start(); }, { signal });
+      dots.forEach((d, n) => d.addEventListener('click', () => { go(n); start(); }, { signal }));
+      pauseBtn?.addEventListener('click', () => { userPaused = !userPaused; syncPause(); start(); }, { signal });
+
+      // Never move while someone is reading, pointing or tabbing through the banner.
+      this.addEventListener('mouseenter', () => { hovering = true; stop(); }, { signal });
+      this.addEventListener('mouseleave', () => { hovering = false; start(); }, { signal });
+      this.addEventListener('focusin', () => { hovering = true; stop(); }, { signal });
+      this.addEventListener('focusout', () => { hovering = false; start(); }, { signal });
+      this.addEventListener('touchstart', stop, { passive: true, signal });
+      this.addEventListener('touchend', () => setTimeout(start, 4000), { passive: true, signal });
+      document.addEventListener('visibilitychange', start, { signal });
+      reduce.addEventListener?.('change', () => { if (reduce.matches) { userPaused = true; syncPause(); stop(); } }, { signal });
+      // Theme editor: show the slide that holds the block being edited.
+      document.addEventListener('shopify:block:select', (e) => {
+        const at = slides.findIndex((sl) => sl.contains(e.target));
+        if (at > -1) go(at, false);
+      }, { signal });
+
+      setActive(0);
+      syncPause();
+      start();
+    }
+    disconnectedCallback() { this.ac?.abort(); this.stopTimer?.(); }
+  }
+  customElements.define('hero-slider', HeroSlider);
+
+  /* ---------------------------------------------------------------------
    * Collections: auto-submit sort, load more
    * ------------------------------------------------------------------- */
   document.addEventListener('change', (e) => {
@@ -492,23 +582,6 @@
       btn.removeAttribute('aria-busy');
       btn.textContent = label;
     }
-  });
-
-  /* ---------------------------------------------------------------------
-   * Click-to-load map (no Google request until the visitor asks)
-   * ------------------------------------------------------------------- */
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-load-map]');
-    if (!btn) return;
-    const map = btn.closest('[data-map]');
-    const iframe = document.createElement('iframe');
-    iframe.src = btn.dataset.src;
-    iframe.title = 'Map showing GBG Bargain Shop';
-    iframe.loading = 'lazy';
-    iframe.referrerPolicy = 'no-referrer-when-downgrade';
-    map.innerHTML = '';
-    map.appendChild(iframe);
-    track('directions_click', { source: 'map' });
   });
 
   /* ---------------------------------------------------------------------
