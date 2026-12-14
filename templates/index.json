@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -59,20 +68,20 @@
           "type": "ai_gen_block_4c7015d",
           "settings": {
             "desktop_width_percent": 100,
-            "slide_1_image": "shopify://shop_images/ChatGPT_Image_Dec_10_2026_01_57_01_PM.png",
-            "slide_1_heading": "",
-            "slide_1_text": "",
-            "slide_1_button": "",
-            "slide_1_link": "",
-            "slide_2_image": "shopify://shop_images/d900984d-2ddf-46ba-9776-f5bbb8bf9005.png",
-            "slide_2_heading": "",
-            "slide_2_text": "",
-            "slide_2_button": "",
-            "slide_2_link": "",
-            "slide_3_image": "shopify://shop_images/a6ebbbe5-7e30-44fb-8887-65707d919291.png",
-            "slide_3_heading": "High Quality Cutlery Sets",
-            "slide_3_text": "Perfect Christmas Gift For Your Loved Ones. \n\n40% off",
-            "slide_3_button": "Buy Now",
+            "slide_1_image": "shopify://shop_images/Glamorous_Golden_Holiday_Jewellery_Banner.png",
+            "slide_1_heading": "Christmas Clearance Sale",
+            "slide_1_text": "Get 4 high quality non-tarnish jewelleries \nfor £30",
+            "slide_1_button": "Shop Now",
+            "slide_1_link": "shopify://collections/4-for-30-non-tarnish-jewellery-gbg-bargain-shop",
+            "slide_2_image": "shopify://shop_images/Festive_Golden_Luxury_Accessories_Display.png",
+            "slide_2_heading": "Shoes & Bags",
+            "slide_2_text": "Our Fashion girlies can shop without breaking the bank.\n Bags for as low as £7",
+            "slide_2_button": "Shop Now",
+            "slide_2_link": "shopify://collections/bags-shoes-affordable-fashion-gbg-bargain-shop",
+            "slide_3_image": "shopify://shop_images/Festive_Home_Living_Essentials.png",
+            "slide_3_heading": "",
+            "slide_3_text": "",
+            "slide_3_button": "",
             "slide_3_link": "shopify://products/luxury-gold-silver-cutlery-set"
           },
           "blocks": {}
@@ -277,71 +286,10 @@
         "text": "New stock arrives every week. Get an email when the best finds land – no spam.",
         "background": "gold-soft"
       }
-    },
-    "collections-band": {
-      "type": "collections-band",
-      "blocks": {
-        "card-fashion": {
-          "type": "card",
-          "settings": {
-            "collection": "fashion",
-            "label": "Fashion Clearance",
-            "price_label": "From £3",
-            "icon": "shirt"
-          }
-        },
-        "card-jewellery-watches": {
-          "type": "card",
-          "settings": {
-            "collection": "jewellery-watches",
-            "label": "Jewellery",
-            "price_label": "From £1",
-            "icon": "gem"
-          }
-        },
-        "card-bags-accessories": {
-          "type": "card",
-          "settings": {
-            "collection": "bags-accessories",
-            "label": "Bags & Accessories",
-            "price_label": "From £5",
-            "icon": "bag"
-          }
-        },
-        "card-perfumes": {
-          "type": "card",
-          "settings": {
-            "collection": "perfumes",
-            "label": "Perfumes",
-            "price_label": "From £5",
-            "icon": "perfume"
-          }
-        },
-        "card-christmas-gifts": {
-          "type": "card",
-          "settings": {
-            "collection": "christmas-gifts",
-            "label": "Christmas Gifts",
-            "price_label": "Under £25",
-            "icon": "gift"
-          }
-        }
-      },
-      "block_order": [
-        "card-fashion",
-        "card-jewellery-watches",
-        "card-bags-accessories",
-        "card-perfumes",
-        "card-christmas-gifts"
-      ],
-      "settings": {
-        "heading": "Shop our collections"
-      }
     }
   },
   "order": [
     "hero",
-    "collections-band",
     "17969109781190dd94",
     "promos",
     "categories",
